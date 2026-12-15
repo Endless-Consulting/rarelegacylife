@@ -8,7 +8,7 @@ import { SITE } from "@/lib/site";
 
 export function PublicHeader() {
   return (
-    <header className="sticky top-0 z-40 border-b border-neutral-200 bg-white/92 text-[#050505] backdrop-blur">
+    <header className="sticky top-0 z-40 border-b border-line bg-paper/92 text-ink backdrop-blur">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-2 sm:px-6 lg:px-8">
         <Link
           aria-label="Rare Legacy Life home"
@@ -19,13 +19,13 @@ export function PublicHeader() {
         </Link>
         <nav
           aria-label="Main"
-          className="hidden items-center rounded-full border border-neutral-200 bg-neutral-50 p-1 text-sm text-neutral-700 shadow-2xl shadow-black/10 backdrop-blur lg:flex"
+          className="hidden items-center rounded-full border border-line bg-canvas p-1 text-sm text-ink-soft shadow-2xl shadow-black/10 backdrop-blur lg:flex"
         >
           {PUBLIC_NAV.map((item) =>
             item.children ? (
               <div key={item.href} className="group/menu relative">
                 <Link
-                  className="group relative inline-flex items-center gap-1 overflow-hidden whitespace-nowrap rounded-full px-4 py-2 font-medium transition hover:bg-neutral-50 hover:text-[#050505]"
+                  className="group relative inline-flex items-center gap-1 overflow-hidden whitespace-nowrap rounded-full px-4 py-2 font-medium transition hover:bg-canvas hover:text-ink"
                   href={item.href}
                   aria-haspopup="true"
                 >
@@ -34,15 +34,15 @@ export function PublicHeader() {
                 </Link>
                 {/* Opens on hover or keyboard focus; the padding bridges the gap so the pointer can reach it. */}
                 <div className="invisible absolute left-1/2 top-full z-50 w-80 -translate-x-1/2 pt-3 opacity-0 transition group-focus-within/menu:visible group-focus-within/menu:opacity-100 group-hover/menu:visible group-hover/menu:opacity-100">
-                  <div className="grid gap-1 rounded-2xl border border-neutral-200 bg-white/97 p-2 shadow-2xl shadow-black/10 backdrop-blur">
+                  <div className="grid gap-1 rounded-card border border-line bg-paper/97 p-2 shadow-2xl shadow-black/10 backdrop-blur">
                     {item.children.map((child) => (
                       <Link
                         key={child.href + child.label}
-                        className="rounded-xl px-4 py-3 transition hover:bg-neutral-50 focus-visible:bg-neutral-50"
+                        className="rounded-xl px-4 py-3 transition hover:bg-canvas focus-visible:bg-canvas"
                         href={child.href}
                       >
-                        <span className="block font-semibold text-[#050505]">{child.label}</span>
-                        {child.description ? <span className="mt-0.5 block text-xs text-neutral-600">{child.description}</span> : null}
+                        <span className="block font-semibold text-ink">{child.label}</span>
+                        {child.description ? <span className="mt-0.5 block text-xs text-ink-soft">{child.description}</span> : null}
                       </Link>
                     ))}
                   </div>
@@ -51,11 +51,11 @@ export function PublicHeader() {
             ) : (
               <Link
                 key={item.href}
-                className="group relative overflow-hidden whitespace-nowrap rounded-full px-4 py-2 font-medium transition hover:bg-neutral-50 hover:text-[#050505]"
+                className="group relative overflow-hidden whitespace-nowrap rounded-full px-4 py-2 font-medium transition hover:bg-canvas hover:text-ink"
                 href={item.href}
               >
                 <span className="relative z-10">{item.label}</span>
-                <span className="gold-gradient-subtle absolute inset-x-4 bottom-1 h-px origin-left scale-x-0 rounded-full transition duration-300 group-hover:scale-x-100" />
+                <span className="bg-brand-soft absolute inset-x-4 bottom-1 h-px origin-left scale-x-0 rounded-full transition duration-300 group-hover:scale-x-100" />
               </Link>
             ),
           )}
@@ -63,45 +63,45 @@ export function PublicHeader() {
         <div className="flex items-center gap-2">
           <a
             aria-label={`Call ${SITE.phone.display}`}
-            className="hidden h-10 items-center gap-2 whitespace-nowrap rounded-full px-3 text-sm font-semibold text-neutral-800 transition hover:text-brand-black-500 md:inline-flex"
+            className="hidden h-10 items-center gap-2 whitespace-nowrap rounded-full px-3 text-sm font-semibold text-ink transition hover:text-ink md:inline-flex"
             href={SITE.phone.href}
             data-track="phone_click"
           >
-            <Phone aria-hidden="true" className="h-4 w-4 text-brand-black-500" />
+            <Phone aria-hidden="true" className="h-4 w-4 text-brand" />
             <span className="lg:hidden xl:inline">{SITE.phone.display}</span>
           </a>
           <Link
-            className="gold-gradient-button hidden h-10 items-center whitespace-nowrap rounded-full px-5 text-sm font-bold md:inline-flex"
+            className="btn-action hidden whitespace-nowrap md:inline-flex"
             href="/quote"
           >
             Get My Free Quote
           </Link>
           <a
             aria-label={`Call ${SITE.phone.display}`}
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-neutral-200 bg-neutral-50 text-brand-black-500 md:hidden"
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-line bg-canvas text-brand md:hidden"
             href={SITE.phone.href}
             data-track="phone_click"
           >
             <Phone aria-hidden="true" className="h-5 w-5" />
           </a>
           <details className="group relative lg:hidden">
-            <summary className="flex h-10 w-10 cursor-pointer list-none items-center justify-center rounded-full border border-neutral-200 bg-neutral-50 text-[#050505] transition hover:border-brand-black-500 hover:text-brand-black-500 [&::-webkit-details-marker]:hidden">
+            <summary className="flex h-10 w-10 cursor-pointer list-none items-center justify-center rounded-full border border-line bg-canvas text-ink transition hover:border-ink hover:text-ink [&::-webkit-details-marker]:hidden">
               <Menu className="h-5 w-5" />
               <span className="sr-only">Open navigation menu</span>
             </summary>
-            <div className="absolute right-0 top-12 z-50 w-[min(18rem,calc(100vw-2rem))] overflow-hidden rounded-2xl border border-neutral-200 bg-white/95 p-3 shadow-2xl shadow-black/10 backdrop-blur">
+            <div className="absolute right-0 top-12 z-50 w-[min(18rem,calc(100vw-2rem))] overflow-hidden rounded-card border border-line bg-paper/95 p-3 shadow-2xl shadow-black/10 backdrop-blur">
               <nav aria-label="Mobile" className="grid gap-1 text-sm">
-                <Link className="rounded-xl px-4 py-3 font-semibold text-neutral-700 transition hover:bg-neutral-50 hover:text-brand-black-500" href="/">
+                <Link className="rounded-xl px-4 py-3 font-semibold text-ink-soft transition hover:bg-canvas hover:text-ink" href="/">
                   Home
                 </Link>
                 {PUBLIC_NAV.map((item) =>
                   item.children ? (
-                    <div key={item.href} className="rounded-xl bg-neutral-50 py-1">
-                      <p className="px-4 pb-1 pt-2 text-xs font-semibold uppercase tracking-wide text-brand-black-500">{item.label}</p>
+                    <div key={item.href} className="rounded-xl bg-canvas py-1">
+                      <p className="px-4 pb-1 pt-2 text-xs font-semibold uppercase tracking-wide text-brand">{item.label}</p>
                       {item.children.map((child) => (
                         <Link
                           key={child.href + child.label}
-                          className="block rounded-xl px-4 py-2.5 font-semibold text-neutral-700 transition hover:bg-neutral-50 hover:text-brand-black-500"
+                          className="block rounded-xl px-4 py-2.5 font-semibold text-ink-soft transition hover:bg-canvas hover:text-ink"
                           href={child.href}
                         >
                           {child.label}
@@ -111,7 +111,7 @@ export function PublicHeader() {
                   ) : (
                     <Link
                       key={item.href}
-                      className="rounded-xl px-4 py-3 font-semibold text-neutral-700 transition hover:bg-neutral-50 hover:text-brand-black-500"
+                      className="rounded-xl px-4 py-3 font-semibold text-ink-soft transition hover:bg-canvas hover:text-ink"
                       href={item.href}
                     >
                       {item.label}
@@ -119,15 +119,15 @@ export function PublicHeader() {
                   ),
                 )}
               </nav>
-              <div className="mt-3 grid gap-2 border-t border-neutral-200 pt-3">
+              <div className="mt-3 grid gap-2 border-t border-line pt-3">
                 <a
-                  className="rounded-xl border border-neutral-200 px-4 py-3 text-center text-sm font-semibold text-neutral-800 transition hover:border-brand-black-500 hover:text-brand-black-500"
+                  className="rounded-xl border border-line px-4 py-3 text-center text-sm font-semibold text-ink transition hover:border-ink hover:text-ink"
                   href={SITE.phone.href}
                   data-track="phone_click"
                 >
                   Call {SITE.phone.display}
                 </a>
-                <Link className="gold-gradient-button rounded-xl px-4 py-3 text-center text-sm font-bold" href="/quote">
+                <Link className="btn-action text-center" href="/quote">
                   Get My Free Quote
                 </Link>
               </div>
@@ -141,9 +141,9 @@ export function PublicHeader() {
 
 export function PublicFooter() {
   return (
-    <footer className="border-t border-neutral-200 bg-white text-[#050505]">
+    <footer className="border-t border-line bg-paper text-ink">
       <div className="gold-divider" />
-      <div className="mx-auto grid max-w-7xl gap-8 px-4 py-10 text-sm text-neutral-600 sm:px-6 md:grid-cols-[1.4fr_1fr_1fr_1fr] lg:px-8">
+      <div className="mx-auto grid max-w-7xl gap-8 px-4 py-10 text-sm text-ink-soft sm:px-6 md:grid-cols-[1.4fr_1fr_1fr_1fr] lg:px-8">
         <div>
           <BrandLogo className="h-24 w-auto" lockup="stacked" variant="light" />
           <p className="mt-3 max-w-md leading-6">
@@ -151,56 +151,56 @@ export function PublicFooter() {
             protecting today while planning what comes next.
           </p>
           <address className="mt-4 not-italic leading-6">
-            <span className="block font-semibold text-[#050505]">{SITE.name}</span>
+            <span className="block font-semibold text-ink">{SITE.name}</span>
             {SITE.address.street}
             <br />
             {SITE.address.city}, {SITE.address.region} {SITE.address.postalCode}
             <br />
-            <a className="font-semibold text-brand-black-500 hover:underline" href={SITE.phone.href} data-track="phone_click">
+            <a className="font-semibold text-brand hover:underline" href={SITE.phone.href} data-track="phone_click">
               {SITE.phone.display}
             </a>
           </address>
         </div>
         <div>
-          <p className="font-semibold text-[#050505]">Explore</p>
+          <p className="font-semibold text-ink">Explore</p>
           <div className="mt-3 grid gap-2">
-            <Link className="hover:text-brand-black-500" href="/quote">
+            <Link className="hover:text-ink" href="/quote">
               Get a free quote
             </Link>
             {PUBLIC_NAV.flatMap((item) => item.children ?? [item]).map((item) => (
-              <Link key={item.href + item.label} className="hover:text-brand-black-500" href={item.href}>
+              <Link key={item.href + item.label} className="hover:text-ink" href={item.href}>
                 {item.label}
               </Link>
             ))}
           </div>
         </div>
         <div>
-          <p className="font-semibold text-[#050505]">Company</p>
+          <p className="font-semibold text-ink">Company</p>
           <div className="mt-3 grid gap-2">
-            <Link className="hover:text-brand-black-500" href="/apply-as-agent">
+            <Link className="hover:text-ink" href="/apply-as-agent">
               Careers: apply as an agent
             </Link>
-            <Link className="hover:text-brand-black-500" href="/login">
+            <Link className="hover:text-ink" href="/login">
               Advisor login
             </Link>
           </div>
         </div>
         <div>
-          <p className="font-semibold text-[#050505]">Legal</p>
+          <p className="font-semibold text-ink">Legal</p>
           <div className="mt-3 grid gap-2">
-            <Link className="hover:text-brand-black-500" href="/privacy">
+            <Link className="hover:text-ink" href="/privacy">
               Privacy Policy
             </Link>
-            <Link className="hover:text-brand-black-500" href="/terms">
+            <Link className="hover:text-ink" href="/terms">
               Terms and Conditions
             </Link>
-            <Link className="hover:text-brand-black-500" href="/disclosures">
+            <Link className="hover:text-ink" href="/disclosures">
               Disclosures
             </Link>
           </div>
         </div>
       </div>
-      <div className="border-t border-neutral-200 px-4 py-7 text-xs leading-5 text-neutral-500 sm:px-6 lg:px-8">
+      <div className="border-t border-line px-4 py-7 text-xs leading-5 text-ink-muted sm:px-6 lg:px-8">
         <div className="mx-auto max-w-7xl">
           <p className="max-w-6xl">
             Insurance products are offered through properly licensed insurance producers. Insurance
@@ -227,21 +227,21 @@ export function PublicFooter() {
 /** Thumb-reach call + quote bar on phones. */
 function MobileActionBar() {
   return (
-    <div className="fixed inset-x-0 bottom-0 z-40 border-t border-neutral-200 bg-white/95 px-4 py-3 backdrop-blur md:hidden">
+    <div className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-paper/95 px-4 py-3 backdrop-blur md:hidden">
       {/* Call, the life quote and the retirement quiz (2026-11-25 audit: the bar offered only the life quote). */}
       <div className="mx-auto grid max-w-md grid-cols-[3rem_1fr_1fr] gap-2">
         <a
           aria-label={`Call ${SITE.phone.display}`}
-          className="flex h-12 items-center justify-center rounded-full border border-neutral-300 text-[#050505]"
+          className="flex h-12 items-center justify-center rounded-full border border-line-strong text-ink"
           href={SITE.phone.href}
           data-track="phone_click"
         >
-          <Phone aria-hidden="true" className="h-5 w-5 text-brand-black-500" />
+          <Phone aria-hidden="true" className="h-5 w-5 text-brand" />
         </a>
-        <Link className="flex h-12 items-center justify-center rounded-full border border-neutral-300 bg-white text-sm font-bold text-[#050505]" href="/quote">
+        <Link className="flex h-12 items-center justify-center rounded-full border border-line-strong bg-paper text-sm font-bold text-ink" href="/quote">
           Life quote
         </Link>
-        <Link className="gold-gradient-button flex h-12 items-center justify-center rounded-full text-sm font-bold" href="/retirement/quiz">
+        <Link className="btn-action" href="/retirement/quiz">
           Retirement quiz
         </Link>
       </div>

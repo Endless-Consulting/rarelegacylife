@@ -108,16 +108,16 @@ export function ProtectForm({ tracking }: { tracking: ProtectTracking }) {
 
   if (state.ok) {
     return (
-      <div className="rounded-2xl bg-white p-6 text-[#050505] shadow-xl sm:p-8" role="status">
-        <CheckCircle2 aria-hidden="true" className="h-10 w-10 text-brand-black-500" />
+      <div className="surface-card p-6 sm:p-8" role="status">
+        <CheckCircle2 aria-hidden="true" className="h-10 w-10 text-action" />
         <h2 className="font-premium mt-4 text-2xl font-semibold">Request received</h2>
-        <p className="mt-2 text-base leading-7 text-neutral-700">{state.message}</p>
+        <p className="mt-2 text-base leading-7 text-ink-soft">{state.message}</p>
       </div>
     );
   }
 
   const error = (name: string) =>
-    state.fieldErrors?.[name] ? <span className="mt-1 block text-xs text-red-700">{state.fieldErrors[name]}</span> : null;
+    state.fieldErrors?.[name] ? <span className="mt-1 block text-sm text-danger">{state.fieldErrors[name]}</span> : null;
 
   return (
     <form
@@ -126,7 +126,7 @@ export function ProtectForm({ tracking }: { tracking: ProtectTracking }) {
         contactRef.current = { email: String(data.get("email") ?? ""), phone: String(data.get("phone") ?? "") };
         keepValuesOnSubmit(action)(event);
       }}
-      className="space-y-5 rounded-2xl bg-white p-6 text-[#050505] shadow-xl sm:p-8"
+      className="surface-card space-y-6 p-6 sm:p-8"
       onFocusCapture={(event) => {
         const name = (event.target as EventTarget as HTMLInputElement).name;
         if (CONTACT_FIELDS.includes(name)) report("contact_start");
@@ -142,7 +142,7 @@ export function ProtectForm({ tracking }: { tracking: ProtectTracking }) {
       <label className="block">
         <span className="text-base font-semibold">What are you looking for?</span>
         <select
-          className="mt-2 h-12 w-full rounded-xl border border-neutral-300 bg-white px-3 text-base outline-none focus:border-brand-black-500 sm:text-sm"
+          className="field mt-2"
           value={goal}
           onChange={(event) => {
             const next = event.target.value;
@@ -160,7 +160,7 @@ export function ProtectForm({ tracking }: { tracking: ProtectTracking }) {
 
       <fieldset>
         <legend className="text-base font-semibold">About how much are you looking to protect?</legend>
-        <p className="mt-1 text-sm text-neutral-600">
+        <p className="mt-1 text-sm text-ink-muted">
           {goal === "income"
             ? "Pick an amount and your age, then tell us where to text your estimate."
             : goal === "growth"
@@ -171,10 +171,10 @@ export function ProtectForm({ tracking }: { tracking: ProtectTracking }) {
           {PROTECT_AMOUNT_TIERS.map(([value, label]) => (
             <label
               key={value}
-              className="flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border border-neutral-300 px-4 py-3 text-sm font-medium has-[:checked]:border-brand-black-500 has-[:checked]:bg-brand-cream-50"
+              className="choice"
             >
               <input
-                className="h-4 w-4 accent-brand-black-500"
+                className="shrink-0"
                 type="radio"
                 name="amount_tier"
                 value={value}
@@ -224,9 +224,9 @@ export function ProtectForm({ tracking }: { tracking: ProtectTracking }) {
         <Field label="ZIP code" name="zip_code" inputMode="numeric" autoComplete="postal-code" pattern="\d{5}(-\d{4})?" title="5-digit ZIP code" required error={error("zip_code")} />
       </div>
 
-      <label className="flex gap-3 text-xs leading-5 text-neutral-600">
+      <label className="flex gap-3 text-xs leading-5 text-ink-muted">
         <input
-          className="mt-0.5 h-4 w-4 shrink-0 accent-brand-black-500"
+          className="check mt-0.5 shrink-0"
           name="consent_tcpa"
           type="checkbox"
           required
@@ -253,19 +253,19 @@ export function ProtectForm({ tracking }: { tracking: ProtectTracking }) {
       </div>
 
       {state.message && !state.ok ? (
-        <p className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-800" role="alert">
+        <p className="rounded-control bg-danger-soft px-4 py-3 text-sm text-danger" role="alert">
           {state.message}
         </p>
       ) : null}
 
-      <SubmitButton>{estimate ? "Text me my estimate" : "Request my free review"}</SubmitButton>
-      <p className="flex items-center gap-2 text-xs text-neutral-500">
+      <SubmitButton tone="action">{estimate ? "Text me my estimate" : "Request my free review"}</SubmitButton>
+      <p className="flex items-center gap-2 text-sm text-ink-muted">
         <Lock aria-hidden="true" className="h-3.5 w-3.5" />
         Free and no obligation. Your information is never sold.
       </p>
-      <p className="text-sm text-neutral-700">
+      <p className="text-base text-ink-soft">
         Rather talk now?{" "}
-        <a className="inline-flex items-center gap-1 font-semibold text-brand-black-500 underline" href={SITE.phone.href} data-track="phone_click">
+        <a className="inline-flex items-center gap-1 font-semibold text-ink underline underline-offset-4" href={SITE.phone.href} data-track="phone_click">
           <PhoneCall aria-hidden="true" className="h-3.5 w-3.5" />
           Call {SITE.phone.display}
         </a>
@@ -280,12 +280,12 @@ export function ProtectForm({ tracking }: { tracking: ProtectTracking }) {
  */
 export function EstimateReadyCard() {
   return (
-    <div className="rounded-xl bg-brand-cream-50 px-4 py-4">
-      <p className="flex items-start gap-2 text-base font-semibold leading-6 text-[#050505]">
-        <MessageSquareText aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-brand-black-500" />
+    <div className="rounded-control bg-brand-soft px-4 py-4">
+      <p className="flex items-start gap-2 text-base font-semibold leading-6 text-ink">
+        <MessageSquareText aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-brand" />
         Your estimate is ready to text to you.
       </p>
-      <p className="mt-1 text-sm leading-6 text-neutral-700">
+      <p className="mt-1 text-sm leading-6 text-ink-soft">
         A licensed advisor sends it as soon as you enter your details. A rough illustration, not a quote or a guarantee.
       </p>
     </div>
@@ -301,9 +301,9 @@ export function Field({
 }: React.InputHTMLAttributes<HTMLInputElement> & { label: string; name: string; error: React.ReactNode }) {
   return (
     <label className="block">
-      <span className="text-sm font-medium text-neutral-700">{label}</span>
+      <span className="text-sm font-semibold text-ink-soft">{label}</span>
       <input
-        className="mt-2 h-12 w-full rounded-xl border border-neutral-300 bg-white px-3 text-base outline-none placeholder:text-neutral-400 focus:border-brand-black-500 sm:text-sm"
+        className="field mt-2"
         name={name}
         type={type}
         {...props}
@@ -330,7 +330,7 @@ export function TapChoices({
 }) {
   return (
     <fieldset aria-describedby="protect-estimate">
-      <legend className="text-sm font-medium text-neutral-700">{legend}</legend>
+      <legend className="text-base font-semibold">{legend}</legend>
       <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-3">
         {choices.map(([choice, label]) => (
           <button
@@ -338,7 +338,7 @@ export function TapChoices({
             type="button"
             aria-pressed={value === choice}
             onClick={() => onPick(choice)}
-            className="flex min-h-12 items-center justify-center rounded-xl border border-neutral-300 px-3 py-3 text-sm font-medium aria-pressed:border-brand-black-500 aria-pressed:bg-brand-cream-50"
+            className="choice justify-center text-center"
           >
             {label}
           </button>

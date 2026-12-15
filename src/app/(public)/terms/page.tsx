@@ -53,21 +53,21 @@ export default function TermsPage() {
   return (
     <PublicShell>
       <main>
-        <Section className="light-hero-bg text-[#050505]">
+        <Section className="light-hero-bg text-ink">
           <PremiumSectionHeader
             dark
             eyebrow="Terms"
             title="Terms and Conditions"
             copy="These terms explain how visitors, clients, agents, and portal users may use the Rare Legacy Life website and platform."
           />
-          <p className="mt-8 text-sm text-neutral-600">Effective date: September 1, 2026</p>
+          <p className="mt-8 text-sm text-ink-soft">Effective date: September 1, 2026</p>
         </Section>
-        <Section className="bg-[#F7F5EF]">
+        <Section className="bg-canvas">
           <div className="grid gap-4">
             {sections.map((section) => (
-              <article key={section.title} className="premium-card rounded-2xl p-6">
-                <h2 className="font-premium text-2xl font-semibold text-[#050505]">{section.title}</h2>
-                <p className="mt-3 text-sm leading-7 text-neutral-600">{section.copy}</p>
+              <article key={section.title} className="surface-card rounded-card p-6">
+                <h2 className="font-premium text-2xl font-semibold text-ink">{section.title}</h2>
+                <p className="mt-3 text-sm leading-7 text-ink-soft">{section.copy}</p>
               </article>
             ))}
           </div>

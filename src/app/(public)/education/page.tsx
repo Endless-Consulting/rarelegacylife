@@ -98,13 +98,13 @@ export default function EducationPage() {
         ])}
       />
       <main>
-        <Section className="light-hero-bg text-[#050505]">
+        <Section className="light-hero-bg text-ink">
           <div className="max-w-4xl">
             <Eyebrow>Life insurance &amp; retirement guides</Eyebrow>
-            <h1 className="font-premium mt-4 text-4xl font-semibold text-[#050505] sm:text-6xl">
+            <h1 className="font-premium mt-4 text-4xl font-semibold text-ink sm:text-6xl">
               Understand the protection before you choose the policy.
             </h1>
-            <p className="mt-6 text-base leading-8 text-neutral-700">
+            <p className="mt-6 text-base leading-8 text-ink-soft">
               Straight answers from licensed advisors. Your best path depends on your family,
               income, health, debt, business responsibilities, budget, and long-term goals — start
               with the question you have right now.
@@ -114,42 +114,42 @@ export default function EducationPage() {
 
         <Section>
           <div id="retirement" className="scroll-mt-28">
-            <h2 className="font-premium text-3xl font-semibold text-[#050505]">Retirement &amp; annuities</h2>
-            <p className="mt-2 max-w-2xl text-neutral-700">
+            <h2 className="font-premium text-3xl font-semibold text-ink">Retirement &amp; annuities</h2>
+            <p className="mt-2 max-w-2xl text-ink-soft">
               New to annuities? Read these six in order, or take the free course. Have a question already? Search or pick a topic.
             </p>
 
             <div className="mt-6 grid gap-6 lg:grid-cols-[1.4fr_1fr]">
-              <div className="rounded-2xl bg-[#F7F5EF] p-6">
-                <p className="text-xs font-semibold uppercase tracking-wide text-brand-black-500">Start here</p>
+              <div className="rounded-card bg-canvas p-6">
+                <p className="text-xs font-semibold uppercase tracking-wide text-brand">Start here</p>
                 <ol className="mt-3 space-y-2">
                   {startHere.map((guide, index) => (
                     <li key={guide.slug}>
-                      <Link href={`/education/${guide.slug}`} className="group flex items-start gap-3 rounded-lg p-2 hover:bg-white">
-                        <span className="font-premium flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white text-sm font-semibold text-[#050505]">
+                      <Link href={`/education/${guide.slug}`} className="group flex items-start gap-3 rounded-lg p-2 hover:bg-paper">
+                        <span className="font-premium flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-paper text-sm font-semibold text-ink">
                           {index + 1}
                         </span>
-                        <span className="font-semibold text-[#050505] group-hover:underline">{guide.title}</span>
+                        <span className="font-semibold text-ink group-hover:underline">{guide.title}</span>
                       </Link>
                     </li>
                   ))}
                 </ol>
               </div>
               <div className="grid content-start gap-3">
-                <p className="text-xs font-semibold uppercase tracking-wide text-brand-black-500">Tools</p>
+                <p className="text-xs font-semibold uppercase tracking-wide text-brand">Tools</p>
                 {tools.map(({ href, label, note, icon: Icon }) => (
-                  <Link key={href} href={href} className="flex items-center gap-3 rounded-xl border border-neutral-200 bg-white p-4 hover:border-brand-black-500">
-                    <Icon aria-hidden="true" className="h-5 w-5 shrink-0 text-brand-black-500" />
+                  <Link key={href} href={href} className="flex items-center gap-3 rounded-xl border border-line bg-paper p-4 hover:border-ink">
+                    <Icon aria-hidden="true" className="h-5 w-5 shrink-0 text-brand" />
                     <span>
-                      <span className="block font-semibold text-[#050505]">{label}</span>
-                      <span className="block text-sm text-neutral-600">{note}</span>
+                      <span className="block font-semibold text-ink">{label}</span>
+                      <span className="block text-sm text-ink-soft">{note}</span>
                     </span>
                   </Link>
                 ))}
               </div>
             </div>
 
-            <h3 className="font-premium mt-10 text-2xl font-semibold text-[#050505]">Browse by topic</h3>
+            <h3 className="font-premium mt-10 text-2xl font-semibold text-ink">Browse by topic</h3>
             <div className="mt-4">
               <GuideFinder topics={retirementTopics} />
             </div>
@@ -157,18 +157,18 @@ export default function EducationPage() {
 
           {guideGroups.map((group) => (
             <div key={group.category} className="mt-10">
-              <h2 className="font-premium text-3xl font-semibold text-[#050505]">{group.category}</h2>
+              <h2 className="font-premium text-3xl font-semibold text-ink">{group.category}</h2>
               <div className="mt-6 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
                 {group.guides.map((guide) => (
                   <Link
                     key={guide.slug}
-                    className="premium-card group flex flex-col rounded-xl p-6 transition hover:-translate-y-0.5"
+                    className="surface-card group flex flex-col rounded-xl p-6 transition hover:-translate-y-0.5"
                     href={`/education/${guide.slug}`}
                   >
-                    <span className="text-xs font-semibold uppercase tracking-wide text-brand-black-500">{guide.category}</span>
-                    <span className="font-premium mt-3 text-xl font-semibold leading-snug text-[#050505]">{guide.title}</span>
-                    <span className="mt-3 flex-1 text-sm leading-6 text-neutral-600">{guide.description}</span>
-                    <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-[#050505] group-hover:underline">
+                    <span className="text-xs font-semibold uppercase tracking-wide text-brand">{guide.category}</span>
+                    <span className="font-premium mt-3 text-xl font-semibold leading-snug text-ink">{guide.title}</span>
+                    <span className="mt-3 flex-1 text-sm leading-6 text-ink-soft">{guide.description}</span>
+                    <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-ink group-hover:underline">
                       Read the guide <ArrowRight aria-hidden="true" className="h-4 w-4" />
                     </span>
                   </Link>
@@ -178,17 +178,17 @@ export default function EducationPage() {
           ))}
         </Section>
 
-        <Section className="bg-[#F7F5EF] pb-6">
+        <Section className="bg-canvas pb-6">
           <Eyebrow tone="light">The basics</Eyebrow>
-          <h2 className="font-premium mt-3 text-3xl font-semibold text-[#050505]">Life insurance in plain language</h2>
+          <h2 className="font-premium mt-3 text-3xl font-semibold text-ink">Life insurance in plain language</h2>
         </Section>
 
-        <Section className="bg-[#F7F5EF] pt-0">
+        <Section className="bg-canvas pt-0">
           <div className="grid gap-5 md:grid-cols-2">
             {educationSections.map((section) => (
-              <article key={section.title} className="premium-card rounded-xl p-6">
-                <h3 className="font-premium text-2xl font-semibold text-[#050505]">{section.title}</h3>
-                <p className="mt-4 text-sm leading-7 text-neutral-600">{section.copy}</p>
+              <article key={section.title} className="surface-card rounded-xl p-6">
+                <h3 className="font-premium text-2xl font-semibold text-ink">{section.title}</h3>
+                <p className="mt-4 text-sm leading-7 text-ink-soft">{section.copy}</p>
               </article>
             ))}
           </div>
@@ -198,10 +198,10 @@ export default function EducationPage() {
           <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-start">
             <div>
               <Eyebrow tone="light">Planning checklist</Eyebrow>
-              <h2 className="font-premium mt-3 text-4xl font-semibold text-[#050505]">
+              <h2 className="font-premium mt-3 text-4xl font-semibold text-ink">
                 Questions to answer before comparing options.
               </h2>
-              <p className="mt-4 text-sm leading-7 text-neutral-600">
+              <p className="mt-4 text-sm leading-7 text-ink-soft">
                 These questions help turn a quote request into a real protection strategy. You do
                 not need perfect answers before starting, but the more clearly you define the need,
                 the better the recommendation can be.
@@ -209,7 +209,7 @@ export default function EducationPage() {
             </div>
             <div className="grid gap-3">
               {planningQuestions.map((question) => (
-                <div key={question} className="rounded-xl border border-neutral-200 bg-white p-4 text-sm font-medium leading-6 text-[#050505]">
+                <div key={question} className="rounded-xl border border-line bg-paper p-4 text-sm font-medium leading-6 text-ink">
                   {question}
                 </div>
               ))}
@@ -218,17 +218,17 @@ export default function EducationPage() {
         </Section>
 
         <Section>
-          <div className="light-section rounded-2xl p-6 text-[#050505] md:p-8">
+          <div className="light-section rounded-card p-6 text-ink md:p-8">
             <div className="grid gap-6 lg:grid-cols-[1fr_auto] lg:items-center">
               <div>
                 <h2 className="font-premium text-3xl font-semibold">Ready to compare your options?</h2>
-                <p className="mt-3 max-w-3xl text-sm leading-7 text-neutral-700">
+                <p className="mt-3 max-w-3xl text-sm leading-7 text-ink-soft">
                   A few quick questions help a licensed advisor understand your goals. Requesting a
                   quote is free and you are not committing to buy a policy.
                 </p>
               </div>
               <Link
-                className="gold-gradient-button inline-flex h-11 items-center justify-center rounded-full px-6 text-sm font-semibold"
+                className="btn-action"
                 href="/quote"
               >
                 Get a quote

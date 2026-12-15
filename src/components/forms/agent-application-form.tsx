@@ -12,16 +12,16 @@ export function AgentApplicationForm() {
   const [state, action] = useActionState(submitAgentApplication, initialState);
 
   return (
-    <form onSubmit={keepValuesOnSubmit(action)} className="premium-card grid gap-4 rounded-2xl p-5 md:p-8">
+    <form onSubmit={keepValuesOnSubmit(action)} className="surface-card grid gap-4 rounded-card p-5 md:p-8">
       <div className="grid gap-4 md:grid-cols-2">
         <TextField label="First name" name="first_name" required />
         <TextField label="Last name" name="last_name" required />
         <TextField label="Email" name="email" type="email" required />
         <TextField label="Phone" name="phone" type="tel" required />
         <label>
-          <span className="text-sm font-medium text-neutral-700">State</span>
+          <span className="text-sm font-medium text-ink-soft">State</span>
           <select
-            className="mt-2 h-11 w-full rounded-xl border border-neutral-300 bg-white px-3 text-sm outline-none focus:border-brand-black-500"
+            className="field mt-2"
             name="state"
             required
           >
@@ -34,9 +34,9 @@ export function AgentApplicationForm() {
           </select>
         </label>
         <label>
-          <span className="text-sm font-medium text-neutral-700">Licensed?</span>
+          <span className="text-sm font-medium text-ink-soft">Licensed?</span>
           <select
-            className="mt-2 h-11 w-full rounded-xl border border-neutral-300 bg-white px-3 text-sm outline-none focus:border-brand-black-500"
+            className="field mt-2"
             name="licensed"
             required
           >
@@ -50,23 +50,22 @@ export function AgentApplicationForm() {
         <TextField label="Current agency or IMO" name="current_agency" />
       </div>
       <label>
-        <span className="text-sm font-medium text-neutral-700">Why are you interested?</span>
+        <span className="text-sm font-medium text-ink-soft">Why are you interested?</span>
         <textarea
-          className="mt-2 min-h-32 w-full rounded-xl border border-neutral-300 px-3 py-3 text-sm outline-none focus:border-brand-black-500"
+          className="field mt-2 min-h-32 py-3"
           name="interest_reason"
           required
         />
       </label>
       {state.message ? (
         <p
-          className={`rounded-md px-3 py-2 text-sm ${
-            state.ok ? "bg-emerald-50 text-emerald-700" : "bg-red-50 text-red-700"
+          className={`rounded-md px-3 py-2 text-sm ${ state.ok ?"bg-emerald-50 text-emerald-700" : "bg-red-50 text-red-700"
           }`}
         >
           {state.message}
         </p>
       ) : null}
-      <SubmitButton>Submit agent application</SubmitButton>
+      <SubmitButton tone="action">Submit agent application</SubmitButton>
     </form>
   );
 }
@@ -79,9 +78,9 @@ function TextField({
 }: React.InputHTMLAttributes<HTMLInputElement> & { label: string; name: string }) {
   return (
     <label>
-      <span className="text-sm font-medium text-neutral-700">{label}</span>
+      <span className="text-sm font-medium text-ink-soft">{label}</span>
       <input
-        className="mt-2 h-11 w-full rounded-xl border border-neutral-300 px-3 text-sm outline-none focus:border-brand-black-500"
+        className="field mt-2"
         name={name}
         type={type}
         {...props}

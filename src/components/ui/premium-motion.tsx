@@ -89,26 +89,26 @@ export function FloatingQuoteCard() {
 
   return (
     <motion.aside
-      className="gold-border premium-card relative overflow-hidden rounded-[1.75rem] p-6 text-[#050505] shadow-2xl backdrop-blur-xl"
+      className="gold-border surface-card relative overflow-hidden rounded-[1.75rem] p-6 text-ink shadow-2xl backdrop-blur-xl"
       animate={reduceMotion ? undefined : { y: [0, -12, 0] }}
       transition={{ duration: 7.5, repeat: Infinity, ease: "easeInOut" }}
     >
       <motion.div
         aria-hidden="true"
-        className="gold-gradient-subtle absolute left-0 top-0 h-px w-2/3"
+        className="bg-brand-soft absolute left-0 top-0 h-px w-2/3"
         animate={reduceMotion ? undefined : { x: ["-40%", "140%"], opacity: [0, 1, 0] }}
         transition={{ duration: 3.8, repeat: Infinity, ease: "easeInOut" }}
       />
       <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
         <div className="min-w-0">
-          <p className="text-brand-black-500 text-xs font-semibold uppercase tracking-[0.22em]">
+          <p className="text-brand text-xs font-semibold uppercase tracking-[0.22em]">
             Coverage Preview
           </p>
           <h2 className="font-premium mt-3 max-w-[17rem] text-3xl font-semibold leading-tight">
             Build your protection plan
           </h2>
         </div>
-        <span className="gold-gradient-subtle inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-bold leading-none text-black shadow-[0_10px_28px_rgba(230,222,201,0.16)]">
+        <span className="bg-brand-soft inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-bold leading-none text-brand shadow-[0_10px_28px_rgba(230,222,201,0.16)]">
           Guided Quote
         </span>
       </div>
@@ -116,34 +116,34 @@ export function FloatingQuoteCard() {
         {checklist.map(([label, meta], index) => (
           <motion.div
             key={label}
-            className="rounded-2xl border border-neutral-200 bg-neutral-50 p-4"
+            className="rounded-card border border-line bg-canvas p-4"
             initial={reduceMotion ? false : { opacity: 0, x: 18 }}
             animate={reduceMotion ? undefined : { opacity: 1, x: 0 }}
             transition={{ duration: 0.58, delay: 0.35 + index * 0.12 }}
           >
             <div className="flex items-center justify-between gap-3">
-              <span className="flex items-center gap-2 text-sm font-medium text-[#050505]">
-                <CheckCircle2 className="h-4 w-4 text-brand-black-500" />
+              <span className="flex items-center gap-2 text-sm font-medium text-ink">
+                <CheckCircle2 className="h-4 w-4 text-brand" />
                 {label}
               </span>
-              <span className="text-xs text-neutral-500">{meta}</span>
+              <span className="text-xs text-ink-muted">{meta}</span>
             </div>
           </motion.div>
         ))}
       </div>
-      <div className="mt-6 rounded-2xl bg-brand-cream-100 p-5">
-        <p className="text-xs uppercase tracking-[0.18em] text-neutral-600">Estimated range</p>
+      <div className="mt-6 rounded-card bg-brand-cream-100 p-5">
+        <p className="text-xs uppercase tracking-[0.18em] text-ink-soft">Estimated range</p>
         <p className="font-premium mt-2 text-4xl font-semibold">$250K-$1M</p>
       </div>
       <Link
-        className="gold-gradient-button mt-6 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full px-5 text-sm font-semibold"
+        className="btn-action mt-6 w-full"
         href="/quote"
       >
         Start the guided quote
         <ArrowRight className="h-4 w-4" />
       </Link>
-      <div className="mt-5 flex items-center gap-2 text-xs text-neutral-600">
-        <ShieldCheck className="h-4 w-4 text-brand-black-500" />
+      <div className="mt-5 flex items-center gap-2 text-xs text-ink-soft">
+        <ShieldCheck className="h-4 w-4 text-brand" />
         Private. Secure. Built around your goals.
       </div>
     </motion.aside>

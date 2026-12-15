@@ -1,0 +1,250 @@
+/*
+ * Rare Legacy's design tokens and the shared pieces built from them (Chris, 2026-12-15: "moving in the SERG direction on the design
+ * infrastructure", without copying SERG's look). One file holds every colour, corner, shadow and timing, the way SERG's theme.css
+ * does, and colour carries meaning:
+ *   - action (deep green) is only for the one thing we want a visitor to do next (the main button) and for the answer they picked;
+ *   - brand (warm bronze on cream) is identity: icons, labels, rules, never a button;
+ *   - danger is only for errors.
+ * The look stays Rare Legacy's: light, warm cream and black, Playfair headings, Inter text, sized for readers 55 and older.
+ * Use the Tailwind names (bg-action, text-ink, border-line, rounded-control …) or the classes at the foot, not hex values.
+ */
+
+:root {
+  /* Text */
+  --ink: #14120e;
+  --ink-soft: #45413a;
+  --ink-muted: #6b6558;
+
+  /* Surfaces */
+  --paper: #ffffff;
+  --canvas: #f7f5ef;
+  --canvas-warm: #fffdf6;
+  --line: #e4dfd3;
+  --line-strong: #cfc8b6;
+
+  /* Identity (from the logo) */
+  --brand: #5a5345;
+  --brand-soft: #f3eee2;
+
+  /* The one action colour. White text on it is 8.5:1. */
+  --action: #1f5a45;
+  --action-hover: #174736;
+  --action-soft: #e9f1ec;
+  --on-action: #ffffff;
+
+  /* Errors only */
+  --danger: #b42318;
+  --danger-soft: #fef3f2;
+
+  /* Shape */
+  --radius-control: 12px;
+  --radius-card: 20px;
+  --shadow-card: 0 1px 2px rgba(20, 18, 14, 0.05), 0 18px 48px rgba(20, 18, 14, 0.09);
+  --shadow-action: 0 1px 0 rgba(255, 255, 255, 0.18) inset, 0 8px 20px rgba(31, 90, 69, 0.28);
+
+  /* Motion (SERG's rules: only transform and opacity move, 150 to 300 ms, nothing loops; reduced motion turns it off below). */
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-1: 150ms;
+  --dur-2: 200ms;
+  --dur-3: 300ms;
+}
+
+@theme inline {
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-muted: var(--ink-muted);
+  --color-paper: var(--paper);
+  --color-canvas: var(--canvas);
+  --color-canvas-warm: var(--canvas-warm);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-brand: var(--brand);
+  --color-brand-soft: var(--brand-soft);
+  --color-action: var(--action);
+  --color-action-hover: var(--action-hover);
+  --color-action-soft: var(--action-soft);
+  --color-on-action: var(--on-action);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --radius-control: var(--radius-control);
+  --radius-card: var(--radius-card);
+  --shadow-card: var(--shadow-card);
+}
+
+@layer components {
+  /* The main button: one per screen. */
+  .btn-action {
+    align-items: center;
+    background: var(--action);
+    border: 0;
+    border-radius: var(--radius-control);
+    box-shadow: var(--shadow-action);
+    color: var(--on-action);
+    cursor: pointer;
+    display: inline-flex;
+    font-size: 1rem;
+    font-weight: 600;
+    gap: 0.5rem;
+    justify-content: center;
+    min-height: 3.25rem;
+    padding: 0 1.5rem;
+    text-decoration: none;
+    transition:
+      background-color var(--dur-1) var(--ease),
+      transform var(--dur-1) var(--ease);
+  }
+
+  .btn-action:hover {
+    background: var(--action-hover);
+  }
+
+  .btn-action:active {
+    transform: translateY(1px);
+  }
+
+  /* Everything that is not the main thing: call, calendar, back. */
+  .btn-quiet {
+    align-items: center;
+    background: var(--paper);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-control);
+    color: var(--ink);
+    cursor: pointer;
+    display: inline-flex;
+    font-size: 1rem;
+    font-weight: 600;
+    gap: 0.5rem;
+    justify-content: center;
+    min-height: 3.25rem;
+    padding: 0 1.25rem;
+    text-decoration: none;
+    transition: border-color var(--dur-1) var(--ease);
+  }
+
+  .btn-quiet:hover {
+    border-color: var(--ink);
+  }
+
+  .btn-action:disabled,
+  .btn-quiet:disabled {
+    box-shadow: none;
+    cursor: not-allowed;
+    opacity: 0.55;
+    transform: none;
+  }
+
+  .btn-action:focus-visible,
+  .btn-quiet:focus-visible,
+  .choice:focus-visible,
+  .choice:has(:focus-visible) {
+    outline: 3px solid color-mix(in srgb, var(--action) 45%, transparent);
+    outline-offset: 2px;
+  }
+
+  /* Text boxes and drop-downs. 16 px text so an iPhone never zooms in. */
+  .field {
+    background: var(--paper);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-control);
+    color: var(--ink);
+    font-size: 1rem;
+    height: 3.25rem;
+    outline: none;
+    padding: 0 0.875rem;
+    transition:
+      border-color var(--dur-1) var(--ease),
+      box-shadow var(--dur-1) var(--ease);
+    width: 100%;
+  }
+
+  textarea.field {
+    height: auto;
+    line-height: 1.5;
+    padding: 0.75rem 0.875rem;
+  }
+
+  .field::placeholder {
+    color: var(--ink-muted);
+  }
+
+  .field:focus {
+    border-color: var(--action);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--action) 18%, transparent);
+  }
+
+  /* A tappable answer: a button with aria-pressed, or a label around a radio. The picked one takes the action colour. */
+  .choice {
+    align-items: center;
+    background: var(--paper);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-control);
+    color: var(--ink);
+    cursor: pointer;
+    display: flex;
+    font-size: 1rem;
+    font-weight: 500;
+    gap: 0.75rem;
+    min-height: 3.25rem;
+    padding: 0.75rem 1rem;
+    text-align: left;
+    transition:
+      border-color var(--dur-1) var(--ease),
+      background-color var(--dur-1) var(--ease);
+  }
+
+  .choice:hover {
+    border-color: var(--ink-muted);
+  }
+
+  .choice[aria-pressed="true"],
+  .choice:has(:checked) {
+    background: var(--action-soft);
+    border-color: var(--action);
+    box-shadow: inset 0 0 0 1px var(--action);
+  }
+
+  .choice input[type="radio"],
+  .choice input[type="checkbox"],
+  .check {
+    accent-color: var(--action);
+    height: 1.125rem;
+    width: 1.125rem;
+  }
+
+  /* The white card a form or quiz sits on. */
+  .surface-card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+    color: var(--ink);
+  }
+
+  .progress-track {
+    background: var(--line);
+    border-radius: 999px;
+    height: 0.5rem;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    background: var(--action);
+    border-radius: 999px;
+    height: 100%;
+    transition: width var(--dur-3) var(--ease);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-action,
+  .btn-quiet,
+  .field,
+  .choice,
+  .progress-fill {
+    transition: none;
+  }
+
+  .btn-action:active {
+    transform: none;
+  }
+}

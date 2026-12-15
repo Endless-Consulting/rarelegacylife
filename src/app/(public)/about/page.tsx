@@ -28,13 +28,13 @@ export default function AboutPage() {
         ]}
       />
       <main>
-        <Section className="light-hero-bg text-[#050505]">
+        <Section className="light-hero-bg text-ink">
           <div className="max-w-3xl">
             <Eyebrow>About Rare Legacy Life</Eyebrow>
             <h1 className="font-premium mt-4 text-4xl font-semibold sm:text-5xl">
               Life insurance without confusion or pressure.
             </h1>
-            <p className="mt-6 text-lg leading-8 text-neutral-700">
+            <p className="mt-6 text-lg leading-8 text-ink-soft">
               Rare Legacy Life Group is a licensed life insurance and annuity agency in East Norriton,
               Pennsylvania. We help families, business owners, and pre-retirees protect the people
               who depend on them and make confident decisions about coverage and retirement income.
@@ -44,34 +44,34 @@ export default function AboutPage() {
 
         <Section>
           <Eyebrow tone="light">Your advisors</Eyebrow>
-          <h2 className="font-premium mt-3 text-3xl font-semibold text-[#050505] sm:text-4xl">
+          <h2 className="font-premium mt-3 text-3xl font-semibold text-ink sm:text-4xl">
             Licensed, local, and accountable to you.
           </h2>
           <div className="mt-8 grid gap-6 md:grid-cols-2">
             {ADVISORS.map((advisor) => (
-              <article key={advisor.slug} id={advisor.slug} className="premium-card scroll-mt-28 rounded-2xl p-7">
+              <article key={advisor.slug} id={advisor.slug} className="surface-card scroll-mt-28 rounded-card p-7">
                 {advisor.photo ? (
                   // Add a headshot by setting `photo` (e.g. "/team/daniel.jpg") in src/lib/site.ts.
                   <Image
                     alt={`${advisor.name}, ${advisor.title}`}
-                    className="h-28 w-28 rounded-full object-cover ring-2 ring-brand-cream-600/60 ring-offset-2 ring-offset-white"
+                    className="h-28 w-28 rounded-full object-cover ring-2 ring-line-strong/60 ring-offset-2 ring-offset-white"
                     height={224}
                     src={advisor.photo}
                     width={224}
                   />
                 ) : (
-                  <span className="gold-gradient-subtle flex h-12 w-12 items-center justify-center rounded-full text-black">
+                  <span className="bg-brand-soft flex h-12 w-12 items-center justify-center rounded-full text-brand">
                     <BadgeCheck aria-hidden="true" className="h-6 w-6" />
                   </span>
                 )}
-                <h3 className="font-premium mt-5 text-2xl font-semibold text-[#050505]">{advisor.name}</h3>
-                <p className="text-sm font-medium text-brand-black-500">{advisor.title}</p>
-                <p className="mt-1 text-xs text-neutral-500">{advisor.license}</p>
-                <p className="mt-4 text-sm leading-6 text-neutral-700">{advisor.bio}</p>
+                <h3 className="font-premium mt-5 text-2xl font-semibold text-ink">{advisor.name}</h3>
+                <p className="text-sm font-medium text-brand">{advisor.title}</p>
+                <p className="mt-1 text-xs text-ink-muted">{advisor.license}</p>
+                <p className="mt-4 text-sm leading-6 text-ink-soft">{advisor.bio}</p>
               </article>
             ))}
           </div>
-          <p className="mt-4 text-xs text-neutral-500">
+          <p className="mt-4 text-xs text-ink-muted">
             You can verify an insurance producer&apos;s license using their NPN through the{" "}
             <a className="underline" href="https://nipr.com/" rel="noopener" target="_blank">
               National Insurance Producer Registry
@@ -80,7 +80,7 @@ export default function AboutPage() {
           </p>
         </Section>
 
-        <Section className="bg-[#F7F5EF]">
+        <Section className="bg-canvas">
           <div className="grid gap-6 md:grid-cols-2">
             {[
               ["Mission", "Make life insurance and retirement income decisions clear, personal, and easier to act on."],
@@ -88,31 +88,31 @@ export default function AboutPage() {
               ["Why it matters", "Protection gives loved ones time, options, and financial stability."],
               ["Our process", "We listen, review your goals, explain trade-offs in plain language, and let you decide."],
             ].map(([title, copy]) => (
-              <div key={title} className="premium-card rounded-xl p-6">
-                <h2 className="font-premium text-xl font-semibold text-[#050505]">{title}</h2>
-                <p className="mt-3 text-sm leading-6 text-neutral-600">{copy}</p>
+              <div key={title} className="surface-card rounded-xl p-6">
+                <h2 className="font-premium text-xl font-semibold text-ink">{title}</h2>
+                <p className="mt-3 text-sm leading-6 text-ink-soft">{copy}</p>
               </div>
             ))}
           </div>
         </Section>
 
         <Section>
-          <div className="light-section grid gap-6 rounded-2xl p-7 text-[#050505] md:grid-cols-[1fr_auto] md:items-center md:p-9">
+          <div className="light-section grid gap-6 rounded-card p-7 text-ink md:grid-cols-[1fr_auto] md:items-center md:p-9">
             <div>
               <h2 className="font-premium text-3xl font-semibold">Visit, call, or meet virtually.</h2>
-              <p className="mt-3 flex items-center gap-2 text-sm text-neutral-700">
-                <MapPin aria-hidden="true" className="h-4 w-4 text-brand-black-500" />
+              <p className="mt-3 flex items-center gap-2 text-sm text-ink-soft">
+                <MapPin aria-hidden="true" className="h-4 w-4 text-brand" />
                 {SITE.address.street}, {SITE.address.city}, {SITE.address.region} {SITE.address.postalCode}
               </p>
-              <p className="mt-2 flex items-center gap-2 text-sm text-neutral-700">
-                <Phone aria-hidden="true" className="h-4 w-4 text-brand-black-500" />
-                <a className="font-semibold text-[#050505] hover:text-brand-black-500" href={SITE.phone.href} data-track="phone_click">
+              <p className="mt-2 flex items-center gap-2 text-sm text-ink-soft">
+                <Phone aria-hidden="true" className="h-4 w-4 text-brand" />
+                <a className="font-semibold text-ink hover:text-ink" href={SITE.phone.href} data-track="phone_click">
                   {SITE.phone.display}
                 </a>
               </p>
             </div>
             <Link
-              className="gold-gradient-button inline-flex h-12 items-center justify-center rounded-full px-6 text-sm font-semibold"
+              className="btn-action"
               href="/quote"
             >
               Get my free quote

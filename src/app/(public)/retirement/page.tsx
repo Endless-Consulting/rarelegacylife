@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { PublicFooter, PublicHeader } from "@/components/layout/public-shell";
+import { LandingShell } from "@/components/layout/landing-shell";
 import { SHARE_IMAGE } from "@/lib/brand";
 import { quizTracking } from "@/lib/quiz";
 import { absoluteUrl } from "@/lib/site";
@@ -49,14 +49,13 @@ export const viewport: Viewport = {
 type RetirementPageProps = { searchParams: Promise<Record<string, string | string[] | undefined>> };
 
 // The address stays live for the QR code printed with it; what is on the page may change (Chris, 2026-11-24).
+// The ad-page shell, like /protect (Chris, 2026-12-15, design item 4): no site menu, so the only ways off are the quiz, the phone and the legal pages.
 export default async function RetirementPage({ searchParams }: RetirementPageProps) {
   const tracking = quizTracking(await searchParams);
 
   return (
-    <>
-      <PublicHeader />
+    <LandingShell>
       <RetirementLanding tracking={tracking} />
-      <PublicFooter />
-    </>
+    </LandingShell>
   );
 }

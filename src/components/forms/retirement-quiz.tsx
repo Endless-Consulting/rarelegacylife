@@ -222,15 +222,15 @@ export function RetirementQuiz({
 
   if (state.ok) {
     return (
-      <div className="rounded-2xl bg-white p-6 text-[#050505] shadow-xl sm:p-8" role="status">
-        <CheckCircle2 aria-hidden="true" className="h-10 w-10 text-brand-black-500" />
+      <div className="surface-card p-6 sm:p-8" role="status">
+        <CheckCircle2 aria-hidden="true" className="h-10 w-10 text-action" />
         <h2 className="font-premium mt-4 text-2xl font-semibold">Request received</h2>
-        <p className="mt-2 text-base leading-7 text-neutral-700">{state.message}</p>
-        <p className="mt-4 text-sm leading-6 text-neutral-700">
+        <p className="mt-2 text-base leading-7 text-ink-soft">{state.message}</p>
+        <p className="mt-4 text-base leading-7 text-ink-soft">
           Want to pick the time yourself? Choose a slot on {advisor.name}&apos;s calendar and skip the back and forth.
         </p>
         <a
-          className="gold-gradient-button mt-4 inline-flex h-12 items-center gap-2 rounded-full px-6 text-sm font-bold"
+          className="btn-action mt-4"
           href={schedulerUrl(state.requestId, page)}
           rel="noopener"
           target="_blank"
@@ -245,7 +245,7 @@ export function RetirementQuiz({
   }
 
   const error = (name: string) =>
-    state.fieldErrors?.[name] ? <span className="mt-1 block text-xs text-red-700">{state.fieldErrors[name]}</span> : null;
+    state.fieldErrors?.[name] ? <span className="mt-1 block text-sm text-danger">{state.fieldErrors[name]}</span> : null;
 
   const questions: Record<QuestionKey, { question: string; why: string; choices: readonly Choice[] }> = {
     retired: {
@@ -292,29 +292,29 @@ export function RetirementQuiz({
   const onPhone = step === "phone";
 
   return (
-    <div ref={cardRef} data-quiz-card className="rounded-2xl bg-white p-6 text-[#050505] shadow-xl sm:p-8">
+    <div ref={cardRef} data-quiz-card className="surface-card p-6 sm:p-8">
       <div className="flex items-center gap-3">
         {index > 0 ? (
           <button
             type="button"
             onClick={() => go(index - 1)}
-            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-neutral-300 text-neutral-700 hover:border-brand-black-500"
+            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-line-strong text-ink-soft hover:border-ink"
             aria-label="Back to the previous question"
           >
             <ArrowLeft aria-hidden="true" className="h-4 w-4" />
           </button>
         ) : null}
         <div
-          className="h-2 flex-1 overflow-hidden rounded-full bg-neutral-200"
+          className="progress-track flex-1"
           role="progressbar"
           aria-label="Quiz progress"
           aria-valuemin={1}
           aria-valuemax={total}
           aria-valuenow={index + 1}
         >
-          <div className="gold-gradient h-full rounded-full transition-all" style={{ width: `${((index + 1) / total) * 100}%` }} />
+          <div className="progress-fill" style={{ width: `${((index + 1) / total) * 100}%` }} />
         </div>
-        <span className="shrink-0 text-xs font-medium text-neutral-500">
+        <span className="shrink-0 text-sm font-medium text-ink-muted">
           {index + 1} of {total}
         </span>
       </div>
@@ -322,7 +322,7 @@ export function RetirementQuiz({
       {index === 0 ? (
         <div className="mt-6">
           <p className="font-premium text-2xl font-semibold leading-tight sm:text-3xl">{title}</p>
-          <p className="mt-2 text-base leading-6 text-neutral-600">{intro}</p>
+          <p className="mt-2 text-base leading-7 text-ink-soft">{intro}</p>
           {/* Who the visitor is dealing with, before the first tap (2026-11-30 ads report: Christian's photo, states and NPN sat
               about 5,000 px down the page on a phone). */}
           <div className="mt-4 flex items-center gap-3">
@@ -335,8 +335,8 @@ export function RetirementQuiz({
                 width={88}
               />
             ) : null}
-            <p className="text-sm leading-5 text-neutral-700">
-              <span className="font-semibold text-[#050505]">{advisor.name}</span>, licensed in{" "}
+            <p className="text-sm leading-5 text-ink-soft">
+              <span className="font-semibold text-ink">{advisor.name}</span>, licensed in{" "}
               <span title={licensedStatesText()}>{RETIREMENT_LICENSED_STATES.length} states</span> · NPN {RETIREMENT_ADVISOR_NPN}
             </p>
           </div>
@@ -357,7 +357,7 @@ export function RetirementQuiz({
                 type="button"
                 aria-pressed={answers[step] === value}
                 onClick={() => pick(step as QuestionKey, value)}
-                className="flex min-h-14 items-center rounded-xl border border-neutral-300 px-4 py-3 text-left text-lg font-medium transition hover:border-brand-black-500 aria-pressed:border-brand-black-500 aria-pressed:bg-brand-cream-50"
+                className="choice min-h-14 w-full text-lg"
               >
                 {label}
               </button>
@@ -431,7 +431,7 @@ export function RetirementQuiz({
             <Field label="Email" name="email" type="email" autoComplete="email" required error={error("email")} />
             <button
               type="button"
-              className="gold-gradient-button h-12 w-full rounded-xl px-5 text-sm font-semibold"
+              className="btn-action w-full"
               onClick={(event) => {
                 // The browser's own checks on this screen's two fields, since the form is not sent yet.
                 const form = event.currentTarget.form;
@@ -458,7 +458,7 @@ export function RetirementQuiz({
             >
               Continue
             </button>
-            <p className="text-xs leading-5 text-neutral-500">
+            <p className="text-sm leading-5 text-ink-muted">
               Continue saves your name and email, so an advisor can follow up by email if you stop here.
             </p>
           </div>
@@ -469,7 +469,7 @@ export function RetirementQuiz({
               logStep("call_tap");
               trackEvent("quiz_call_tap", { page });
             }}
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-xl border border-neutral-300 px-5 text-sm font-semibold text-[#050505] hover:border-brand-black-500"
+            className="btn-quiet w-full"
           >
             <Phone aria-hidden="true" className="h-4 w-4" />
             Call now: {SITE.phone.display}
@@ -484,7 +484,7 @@ export function RetirementQuiz({
               logStep("calendar_tap");
               trackEvent("quiz_calendar_tap", { page });
             }}
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-xl border border-neutral-300 px-5 text-sm font-semibold text-[#050505] hover:border-brand-black-500"
+            className="btn-quiet w-full"
           >
             <CalendarCheck aria-hidden="true" className="h-4 w-4" />
             Pick a time on his calendar
@@ -495,8 +495,8 @@ export function RetirementQuiz({
               <Field label="Mobile phone" name="phone" type="tel" autoComplete="tel" required error={error("phone")} />
               <Field label="ZIP code" name="zip_code" inputMode="numeric" autoComplete="postal-code" pattern="\d{5}(-\d{4})?" title="5-digit ZIP code" required error={error("zip_code")} />
             </div>
-            <label className="flex gap-3 text-xs leading-5 text-neutral-600">
-              <input className="mt-0.5 h-4 w-4 shrink-0 accent-brand-black-500" name="consent_tcpa" type="checkbox" required />
+            <label className="flex gap-3 text-xs leading-5 text-ink-muted">
+              <input className="check mt-0.5 shrink-0" name="consent_tcpa" type="checkbox" required />
               <span>{PROTECT_CONSENT_TEXT}</span>
             </label>
             {error("consent_tcpa")}
@@ -527,15 +527,15 @@ export function RetirementQuiz({
           </div>
 
           {state.message && !state.ok ? (
-            <p className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-800" role="alert">
+            <p className="rounded-control bg-danger-soft px-4 py-3 text-sm text-danger" role="alert">
               {state.message}
             </p>
           ) : null}
 
           <div className={onPhone ? "space-y-5" : "hidden"}>
-            <SubmitButton>{figures ? "Text me my estimate" : "Request my free review"}</SubmitButton>
+            <SubmitButton tone="action">{figures ? "Text me my estimate" : "Request my free review"}</SubmitButton>
           </div>
-          <p className="flex items-center gap-2 text-xs text-neutral-500">
+          <p className="flex items-center gap-2 text-sm text-ink-muted">
             <Lock aria-hidden="true" className="h-3.5 w-3.5" />
             Free and no obligation. Your information is never sold.
           </p>
@@ -551,7 +551,7 @@ export function RetirementQuiz({
  */
 function AdvisorPromise({ advisor, estimate }: { advisor: { name: string; title: string; photo?: string }; estimate: boolean }) {
   return (
-    <div className="flex items-center gap-3 rounded-xl bg-[#F7F5EF] px-3 py-2.5">
+    <div className="flex items-center gap-3 rounded-control bg-canvas px-3 py-2.5">
       {advisor.photo ? (
         <Image
           alt={`${advisor.name}, ${advisor.title}`}
@@ -561,15 +561,15 @@ function AdvisorPromise({ advisor, estimate }: { advisor: { name: string; title:
           width={88}
         />
       ) : null}
-      <p className="text-sm leading-5 text-neutral-700">
+      <p className="text-sm leading-5 text-ink-soft">
         {estimate ? (
           <>
-            <span className="font-semibold text-[#050505]">{advisor.name}</span>, a licensed advisor, texts your estimate and
+            <span className="font-semibold text-ink">{advisor.name}</span>, a licensed advisor, texts your estimate and
             compares options from dozens of insurers. A rough illustration, not a quote.
           </>
         ) : (
           <>
-            <span className="font-semibold text-[#050505]">{advisor.name}</span>, a licensed advisor, compares options from dozens of
+            <span className="font-semibold text-ink">{advisor.name}</span>, a licensed advisor, compares options from dozens of
             insurers and goes over them with you on a short, free call.
           </>
         )}{" "}
@@ -581,7 +581,7 @@ function AdvisorPromise({ advisor, estimate }: { advisor: { name: string; title:
 
 function AdvisorLine({ advisor, text }: { advisor: { name: string; title: string; photo?: string }; text: string }) {
   return (
-    <div className="mt-5 flex items-center gap-3 rounded-xl bg-[#F7F5EF] px-4 py-3">
+    <div className="mt-5 flex items-center gap-3 rounded-control bg-canvas px-4 py-3">
       {advisor.photo ? (
         <Image
           alt={`${advisor.name}, ${advisor.title}`}
@@ -591,7 +591,7 @@ function AdvisorLine({ advisor, text }: { advisor: { name: string; title: string
           width={80}
         />
       ) : null}
-      <p className="text-base leading-6 text-neutral-700">{text}</p>
+      <p className="text-base leading-6 text-ink-soft">{text}</p>
     </div>
   );
 }

@@ -65,7 +65,7 @@ export default async function AnnuityCalculatorPage({ searchParams }: PageProps)
       />
       <main>
         {/* The first question on a phone's first screen (2026-11-25 audit): below lg the hero is the label and headline only. */}
-        <section className="light-hero-bg px-4 pb-14 pt-5 text-[#050505] sm:px-6 sm:pt-10 lg:px-8">
+        <section className="light-hero-bg px-4 pb-14 pt-5 text-ink sm:px-6 sm:pt-10 lg:px-8">
           <div className="mx-auto grid max-w-7xl gap-4 lg:grid-cols-[0.9fr_1.1fr] lg:items-start lg:gap-12">
             <div className="flex flex-col justify-center">
               <Eyebrow>Free annuity calculator</Eyebrow>
@@ -73,11 +73,11 @@ export default async function AnnuityCalculatorPage({ searchParams }: PageProps)
                 What could your savings pay you?
               </h1>
               <div className="hidden lg:block">
-                <p className="mt-4 text-lg leading-8 text-neutral-700">
+                <p className="mt-4 text-lg leading-8 text-ink-soft">
                   Answer a few questions about guaranteed lifetime income, or what your money could grow to. A licensed advisor
                   texts you your estimate.
                 </p>
-                <p className="mt-3 text-sm leading-6 text-neutral-600">
+                <p className="mt-3 text-sm leading-6 text-ink-soft">
                   Estimates are illustrations, not quotes or guarantees. Real figures depend on the carrier, the product, your
                   age and state, and the day you apply.
                 </p>
@@ -91,7 +91,7 @@ export default async function AnnuityCalculatorPage({ searchParams }: PageProps)
                 intro="Tap an answer to move on. It takes about two minutes."
                 advisor={RETIREMENT_ADVISOR}
               />
-              <p className="mt-4 text-sm leading-6 text-neutral-600 lg:hidden">
+              <p className="mt-4 text-sm leading-6 text-ink-soft lg:hidden">
                 A licensed advisor texts you your estimate. Estimates are illustrations, not quotes or guarantees. Real figures
                 depend on the carrier, the product, your age and state, and the day you apply.
               </p>
@@ -102,18 +102,18 @@ export default async function AnnuityCalculatorPage({ searchParams }: PageProps)
         <Section>
           <div className="mx-auto max-w-3xl">
             <Eyebrow tone="light">How the estimate works</Eyebrow>
-            <h2 className="font-premium mt-2 text-3xl font-semibold text-[#050505] sm:text-4xl">
+            <h2 className="font-premium mt-2 text-3xl font-semibold text-ink sm:text-4xl">
               What moves an annuity&apos;s payout.
             </h2>
-            <dl className="mt-8 divide-y divide-neutral-200 rounded-2xl border border-neutral-200">
+            <dl className="mt-8 divide-y divide-line rounded-card border border-line">
               {factors.map(([term, detail]) => (
                 <div key={term} className="p-5">
-                  <dt className="font-semibold text-[#050505]">{term}</dt>
-                  <dd className="mt-2 leading-7 text-neutral-700">{detail}</dd>
+                  <dt className="font-semibold text-ink">{term}</dt>
+                  <dd className="mt-2 leading-7 text-ink-soft">{detail}</dd>
                 </div>
               ))}
             </dl>
-            <p className="mt-6 leading-7 text-neutral-700">
+            <p className="mt-6 leading-7 text-ink-soft">
               Want the background first? Read{" "}
               <Link className="font-semibold underline" href="/education/how-much-does-an-annuity-pay">
                 how much an annuity pays
@@ -131,14 +131,14 @@ export default async function AnnuityCalculatorPage({ searchParams }: PageProps)
           </div>
         </Section>
 
-        <Section className="bg-[#F7F5EF]">
+        <Section className="bg-canvas">
           <div className="mx-auto max-w-3xl">
-            <h2 className="font-premium text-3xl font-semibold text-[#050505]">Calculator questions</h2>
-            <div className="mt-6 divide-y divide-neutral-200 rounded-2xl border border-neutral-200 bg-white">
+            <h2 className="font-premium text-3xl font-semibold text-ink">Calculator questions</h2>
+            <div className="mt-6 divide-y divide-line rounded-card border border-line bg-paper">
               {faqs.map((faq) => (
                 <div key={faq.question} className="p-5">
-                  <h3 className="font-semibold text-[#050505]">{faq.question}</h3>
-                  <p className="mt-2 leading-7 text-neutral-700">{faq.answer}</p>
+                  <h3 className="font-semibold text-ink">{faq.question}</h3>
+                  <p className="mt-2 leading-7 text-ink-soft">{faq.answer}</p>
                 </div>
               ))}
             </div>

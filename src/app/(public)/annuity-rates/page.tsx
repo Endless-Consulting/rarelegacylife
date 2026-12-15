@@ -71,21 +71,21 @@ export default async function AnnuityRatesPage({ searchParams }: PageProps) {
         ]}
       />
       <main>
-        <section className="light-hero-bg px-4 pb-14 pt-10 text-[#050505] sm:px-6 lg:px-8">
+        <section className="light-hero-bg px-4 pb-14 pt-10 text-ink sm:px-6 lg:px-8">
           <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-start lg:gap-12">
             <div className="flex flex-col justify-center">
               <Eyebrow>Fixed annuity rates</Eyebrow>
               <h1 className="font-premium mt-3 text-4xl font-semibold leading-tight sm:text-5xl">
                 Recent fixed annuity rates, by term.
               </h1>
-              <p className="mt-4 text-lg leading-8 text-neutral-700">
+              <p className="mt-4 text-lg leading-8 text-ink-soft">
                 Ranges for fixed multi-year guaranteed annuities from a highly rated carrier our advisors use often, as of{" "}
                 <time dateTime={GROWTH_RATES_AS_OF}>{asOf}</time>.
               </p>
-              <div className="mt-6 overflow-hidden rounded-2xl border border-neutral-200">
+              <div className="mt-6 overflow-hidden rounded-card border border-line">
                 <table className="w-full text-left text-sm">
                   <caption className="sr-only">Fixed annuity rate ranges by guarantee period</caption>
-                  <thead className="bg-neutral-50 text-neutral-700">
+                  <thead className="bg-canvas text-ink-soft">
                     <tr>
                       <th className="px-4 py-3 font-semibold" scope="col">
                         Guarantee period
@@ -95,13 +95,13 @@ export default async function AnnuityRatesPage({ searchParams }: PageProps) {
                       </th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-neutral-200">
+                  <tbody className="divide-y divide-line">
                     {GROWTH_TERMS.map(([years, label, low, high]) => (
                       <tr key={years}>
-                        <th className="px-4 py-4 font-semibold text-[#050505]" scope="row">
+                        <th className="px-4 py-4 font-semibold text-ink" scope="row">
                           {label}
                         </th>
-                        <td className="font-premium px-4 py-4 text-2xl font-semibold text-brand-black-500">
+                        <td className="font-premium px-4 py-4 text-2xl font-semibold text-brand">
                           {formatRate(low)} to {formatRate(high)}
                         </td>
                       </tr>
@@ -109,7 +109,7 @@ export default async function AnnuityRatesPage({ searchParams }: PageProps) {
                   </tbody>
                 </table>
               </div>
-              <p className="mt-4 text-xs leading-5 text-neutral-600">
+              <p className="mt-4 text-xs leading-5 text-ink-soft">
                 Not an offer or a quote. Rates vary by carrier, state and amount, and can change without notice; the low end
                 generally applies to smaller amounts. Withdrawals beyond the contract&apos;s free amount during the guarantee
                 period can bring surrender charges and a market value adjustment. Guarantees depend on the issuing
@@ -130,26 +130,26 @@ export default async function AnnuityRatesPage({ searchParams }: PageProps) {
         <Section>
           <div className="mx-auto max-w-3xl">
             <Eyebrow tone="light">Reading the table</Eyebrow>
-            <h2 className="font-premium mt-2 text-3xl font-semibold text-[#050505] sm:text-4xl">What decides your rate.</h2>
-            <ul className="mt-6 list-disc space-y-3 pl-5 text-base leading-7 text-neutral-700 marker:text-brand-black-500">
+            <h2 className="font-premium mt-2 text-3xl font-semibold text-ink sm:text-4xl">What decides your rate.</h2>
+            <ul className="mt-6 list-disc space-y-3 pl-5 text-base leading-7 text-ink-soft marker:text-brand">
               <li>
-                <strong className="text-[#050505]">The term.</strong> Longer guarantee periods usually pay more, and your
+                <strong className="text-ink">The term.</strong> Longer guarantee periods usually pay more, and your
                 money is committed for that long.
               </li>
               <li>
-                <strong className="text-[#050505]">The amount.</strong> Many carriers pay a higher rate above a set amount,
+                <strong className="text-ink">The amount.</strong> Many carriers pay a higher rate above a set amount,
                 often $100,000.
               </li>
               <li>
-                <strong className="text-[#050505]">Your state.</strong> The same product can carry a different rate from one
+                <strong className="text-ink">Your state.</strong> The same product can carry a different rate from one
                 state to the next.
               </li>
               <li>
-                <strong className="text-[#050505]">The day you apply.</strong> Carriers reprice as market interest rates
+                <strong className="text-ink">The day you apply.</strong> Carriers reprice as market interest rates
                 move. Some let you lock a rate while your money transfers.
               </li>
             </ul>
-            <p className="mt-6 leading-7 text-neutral-700">
+            <p className="mt-6 leading-7 text-ink-soft">
               More on this:{" "}
               <Link className="font-semibold underline" href="/education/myga-fixed-annuity">
                 how a fixed multi-year annuity works
@@ -167,14 +167,14 @@ export default async function AnnuityRatesPage({ searchParams }: PageProps) {
           </div>
         </Section>
 
-        <Section className="bg-[#F7F5EF]">
+        <Section className="bg-canvas">
           <div className="mx-auto max-w-3xl">
-            <h2 className="font-premium text-3xl font-semibold text-[#050505]">Rate questions</h2>
-            <div className="mt-6 divide-y divide-neutral-200 rounded-2xl border border-neutral-200 bg-white">
+            <h2 className="font-premium text-3xl font-semibold text-ink">Rate questions</h2>
+            <div className="mt-6 divide-y divide-line rounded-card border border-line bg-paper">
               {faqs.map((faq) => (
                 <div key={faq.question} className="p-5">
-                  <h3 className="font-semibold text-[#050505]">{faq.question}</h3>
-                  <p className="mt-2 leading-7 text-neutral-700">{faq.answer}</p>
+                  <h3 className="font-semibold text-ink">{faq.question}</h3>
+                  <p className="mt-2 leading-7 text-ink-soft">{faq.answer}</p>
                 </div>
               ))}
             </div>

@@ -34,6 +34,9 @@ light, warm cream and black, Playfair headings, Inter text, sized for readers 55
 
 ## Done so far
 
-- 2026-12-15: theme, shared pieces, /protect, /retirement and the retirement quiz (which also runs on /retirement/quiz,
-  /annuity-calculator and /annuity-rates). /retirement moved to `LandingShell`, and its CSS module lost about 600 lines of styles left
-  from the removed Blueprint form. The rest of the site still uses the older `gold-*` and hex classes; move pages over as they're touched.
+- 2026-12-15: theme, shared pieces, /protect, /retirement and the retirement quiz. /retirement moved to `LandingShell`, and its CSS
+  module lost about 600 lines left from the removed Blueprint form.
+- 2026-12-15 (Chris: "need to make sure whole website is updated"): every public page, the public header and footer, the quote,
+  contact and agent-application forms, guides and the course moved onto the tokens and shared pieces; no hex colours remain in them.
+  Hero copy sits at the top beside tall forms (/protect, /quote, /contact) instead of centred with blank space around it.
+- Not moved: the agents' side (sign-in pages, dashboard, CRM), which keeps its dark look and the `gold-*` classes in `globals.css`.

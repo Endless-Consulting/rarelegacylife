@@ -18,7 +18,7 @@ export function Section({
  *  so existing callers need no change. */
 export function Eyebrow({ children }: { children: React.ReactNode; tone?: "dark" | "light" }) {
   return (
-    <p className={cn("text-brand-black-500", "text-sm font-semibold uppercase")}>
+    <p className={cn("text-brand", "text-sm font-semibold uppercase")}>
       {children}
     </p>
   );

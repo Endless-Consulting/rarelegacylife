@@ -9,21 +9,21 @@ export const metadata: Metadata = {
 export default function DisclosuresPage() {
   return (
     <PublicShell>
-      <main className="bg-[#F7F5EF] px-4 py-14 sm:px-6 lg:px-8">
-        <article className="mx-auto max-w-4xl rounded-3xl border border-black/10 bg-white p-6 shadow-xl sm:p-10">
-          <p className="text-xs font-bold uppercase tracking-[0.22em] text-brand-black-500">
+      <main className="bg-canvas px-4 py-14 sm:px-6 lg:px-8">
+        <article className="mx-auto max-w-4xl rounded-3xl border border-black/10 bg-paper p-6 shadow-xl sm:p-10">
+          <p className="text-xs font-bold uppercase tracking-[0.22em] text-brand">
             Important information
           </p>
-          <h1 className="font-premium mt-3 text-4xl font-semibold text-[#19201F] sm:text-5xl">
+          <h1 className="font-premium mt-3 text-4xl font-semibold text-ink sm:text-5xl">
             Insurance, retirement, and annuity disclosures
           </h1>
-          <div className="mt-5 rounded-2xl border border-[#C6A66B]/45 bg-[#FBF9F4] p-5 text-sm leading-6 text-[#4A4F4E]">
+          <div className="mt-5 rounded-card border border-line-strong bg-canvas-warm p-5 text-sm leading-6 text-ink-soft">
             Please review these important limitations before requesting insurance, retirement, or
             annuity information. Product availability and required disclosures vary by state,
             professional, carrier, and product.
           </div>
 
-          <div className="mt-10 space-y-8 text-sm leading-7 text-[#4A4F4E]">
+          <div className="mt-10 space-y-8 text-sm leading-7 text-ink-soft">
             <Disclosure title="Licensing and availability">
               Insurance products are offered through properly licensed insurance producers.
               Insurance services are available only in states where the advising producer is licensed and appointed. Retirement and annuity reviews are available in AZ, DE, FL, GA, IL, IN, NE, NJ, NY, NC, OH, PA, SC and TX. Availability is subject to the
@@ -75,7 +75,7 @@ export default function DisclosuresPage() {
 function Disclosure({ children, title }: { children: React.ReactNode; title: string }) {
   return (
     <section>
-      <h2 className="font-premium text-2xl font-semibold text-[#19201F]">{title}</h2>
+      <h2 className="font-premium text-2xl font-semibold text-ink">{title}</h2>
       <p className="mt-2">{children}</p>
     </section>
   );

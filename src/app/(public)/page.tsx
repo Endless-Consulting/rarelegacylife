@@ -72,14 +72,14 @@ export default function HomePage() {
     <PublicShell beforeHeader={<HomeSplash />}>
       <JsonLd data={[websiteSchema(), faqSchema(HOME_FAQS)]} />
       <main>
-        <section className="light-hero-bg relative overflow-hidden text-[#050505]">
+        <section className="light-hero-bg relative overflow-hidden text-ink">
           <div className="signal-grid absolute inset-0 opacity-25" aria-hidden="true" />
-          <div className="absolute right-[-12rem] top-12 h-[34rem] w-[34rem] rounded-full border border-brand-black-500/[0.18]" aria-hidden="true" />
+          <div className="absolute right-[-12rem] top-12 h-[34rem] w-[34rem] rounded-full border border-brand/[0.18]" aria-hidden="true" />
           <div className="absolute right-[-5rem] top-32 h-[21rem] w-[21rem] rounded-full border border-brand-cream-50/10" aria-hidden="true" />
           <div className="home-hero-grid relative mx-auto grid min-h-[calc(100vh-73px)] max-w-7xl gap-10 px-4 pb-14 pt-8 sm:px-6 sm:py-14 lg:grid-cols-[0.92fr_0.88fr] lg:px-8">
             <div className="flex flex-col justify-center">
               <HeroReveal>
-                <p className="text-brand-black-500 text-sm font-semibold uppercase tracking-[0.28em]">
+                <p className="text-brand text-sm font-semibold uppercase tracking-[0.28em]">
                   Life insurance &amp; retirement guidance
                 </p>
               </HeroReveal>
@@ -92,7 +92,7 @@ export default function HomePage() {
                 </h1>
               </HeroReveal>
               <HeroReveal delay={0.24}>
-                <p className="mt-4 max-w-2xl text-base leading-7 text-neutral-700 sm:mt-6 sm:text-lg sm:leading-8">
+                <p className="mt-4 max-w-2xl text-base leading-7 text-ink-soft sm:mt-6 sm:text-lg sm:leading-8">
                   Licensed advisors in East Norriton, PA helping families nationwide with life
                   insurance, retirement income reviews, and annuity decisions—built around the
                   people, plans, and legacy that matter most.
@@ -100,10 +100,10 @@ export default function HomePage() {
               </HeroReveal>
               <HeroReveal delay={0.32}>
                 {/* Both paths on the first screen (2026-11-25 audit: the home page had no way into the retirement quiz). */}
-                <div className="mt-6 flex flex-col gap-3 sm:mt-8 sm:flex-row">
-                  <GoldButton href="/quote">Get My Free Life Quote</GoldButton>
+                <div className="mt-6 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap">
+                  <GoldButton className="sm:whitespace-nowrap" href="/quote">Get My Free Life Quote</GoldButton>
                   <Link
-                    className="inline-flex h-12 items-center justify-center rounded-full border border-neutral-300 bg-white px-6 text-sm font-semibold text-[#050505] transition hover:border-brand-black-500 hover:text-brand-black-500"
+                    className="btn-quiet sm:whitespace-nowrap"
                     href="/retirement/quiz"
                   >
                     Retirement income? Take the 2-minute quiz
@@ -114,11 +114,11 @@ export default function HomePage() {
                 <div className="mt-6">
                   <TrustBar items={["Licensed advisors", "Free quotes & reviews", "No-pressure guidance"]} />
                   <a
-                    className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-neutral-700 hover:text-brand-black-500"
+                    className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-ink-soft hover:text-ink"
                     href={SITE.phone.href}
                     data-track="phone_click"
                   >
-                    <Phone aria-hidden="true" className="h-4 w-4 text-brand-black-500" />
+                    <Phone aria-hidden="true" className="h-4 w-4 text-brand" />
                     Prefer to talk? Call {SITE.phone.display}
                   </a>
                 </div>
@@ -130,9 +130,9 @@ export default function HomePage() {
                     ["2 min", "Quote request"],
                     ["$0", "Consultation"],
                   ].map(([value, label]) => (
-                    <div key={label} className="premium-card rounded-2xl p-4">
+                    <div key={label} className="surface-card rounded-card p-4">
                       <p className="font-premium text-2xl font-semibold">{value}</p>
-                      <p className="mt-1 text-xs uppercase tracking-[0.18em] text-neutral-500">{label}</p>
+                      <p className="mt-1 text-xs uppercase tracking-[0.18em] text-ink-muted">{label}</p>
                     </div>
                   ))}
                 </div>
@@ -146,9 +146,9 @@ export default function HomePage() {
           </div>
         </section>
 
-        <Section className="bg-white">
+        <Section className="bg-paper">
           <MotionReveal className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:items-center">
-            <div className="relative aspect-[4/3] overflow-hidden rounded-2xl shadow-[0_24px_70px_rgba(0,0,0,0.14)] lg:aspect-[4/5]">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-card shadow-[0_24px_70px_rgba(0,0,0,0.14)] lg:aspect-[4/5]">
               <Image
                 alt="A retired couple enjoying a walk together in a landscaped park"
                 className="object-cover object-[center_40%]"
@@ -174,18 +174,18 @@ export default function HomePage() {
                   [<Users key="i" />, "Family and legacy goals", "Connect retirement decisions with the people, priorities, and legacy your plan is meant to support."],
                 ].map(([icon, title, copy]) => (
                   <li key={title as string} className="flex gap-4">
-                    <span className="gold-gradient-subtle flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-black [&>svg]:h-5 [&>svg]:w-5">
+                    <span className="bg-brand-soft flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-brand [&>svg]:h-5 [&>svg]:w-5">
                       {icon}
                     </span>
                     <span>
                       <span className="block font-semibold text-black">{title}</span>
-                      <span className="mt-1 block text-sm leading-6 text-[#737373]">{copy}</span>
+                      <span className="mt-1 block text-sm leading-6 text-ink-muted">{copy}</span>
                     </span>
                   </li>
                 ))}
               </ul>
               <Link
-                className="gold-gradient-button mt-8 inline-flex h-12 items-center justify-center rounded-full px-7 text-sm font-semibold"
+                className="btn-action mt-8"
                 href="/retirement"
               >
                 Request a Retirement Income Blueprint
@@ -210,16 +210,16 @@ export default function HomePage() {
                 "Prepare for business and ownership responsibilities.",
                 "Make legacy decisions before life forces them.",
               ].map((item) => (
-                <div key={item} className="premium-card rounded-xl p-5">
+                <div key={item} className="surface-card rounded-xl p-5">
                   <div className="gold-divider mb-4 w-16" />
-                  <p className="text-sm leading-6 text-neutral-700">{item}</p>
+                  <p className="text-sm leading-6 text-ink-soft">{item}</p>
                 </div>
               ))}
             </div>
           </MotionReveal>
         </Section>
 
-        <Section className="bg-white">
+        <Section className="bg-paper">
           <MotionReveal className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
             <div>
               <PremiumSectionHeader
@@ -257,7 +257,7 @@ export default function HomePage() {
           </MotionReveal>
         </Section>
 
-        <Section className="bg-white">
+        <Section className="bg-paper">
           <MotionReveal>
             <PremiumSectionHeader
               eyebrow="Meet your advisors"
@@ -268,26 +268,26 @@ export default function HomePage() {
               {ADVISORS.map((advisor) => (
                 <Link
                   key={advisor.slug}
-                  className="premium-card group flex items-center gap-5 rounded-2xl p-6 transition hover:-translate-y-0.5"
+                  className="surface-card group flex items-center gap-5 rounded-card p-6 transition hover:-translate-y-0.5"
                   href={`/about#${advisor.slug}`}
                 >
                   {advisor.photo ? (
                     <Image
                       alt={`${advisor.name}, ${advisor.title}`}
-                      className="h-20 w-20 shrink-0 rounded-full object-cover ring-2 ring-brand-cream-600/60 ring-offset-2 ring-offset-white"
+                      className="h-20 w-20 shrink-0 rounded-full object-cover ring-2 ring-line-strong/60 ring-offset-2 ring-offset-white"
                       height={160}
                       src={advisor.photo}
                       width={160}
                     />
                   ) : (
-                    <span className="gold-gradient-subtle flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-black">
+                    <span className="bg-brand-soft flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-brand">
                       <BadgeCheck aria-hidden="true" className="h-6 w-6" />
                     </span>
                   )}
                   <span>
                     <span className="font-premium block text-2xl font-semibold text-black">{advisor.name}</span>
-                    <span className="block text-sm font-medium text-brand-black-500">{advisor.title}</span>
-                    <span className="mt-1 block text-xs text-[#737373]">{advisor.license}</span>
+                    <span className="block text-sm font-medium text-brand">{advisor.title}</span>
+                    <span className="mt-1 block text-xs text-ink-muted">{advisor.license}</span>
                   </span>
                 </Link>
               ))}
@@ -295,7 +295,7 @@ export default function HomePage() {
           </MotionReveal>
         </Section>
 
-        <Section className="bg-[#F7F5EF]">
+        <Section className="bg-canvas">
           <MotionReveal>
             <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
               <PremiumSectionHeader eyebrow="Guides" title="Get straight answers first." />
@@ -307,10 +307,10 @@ export default function HomePage() {
               {featuredGuides.map((guide) => (
                 <Link
                   key={guide.slug}
-                  className="premium-card group rounded-xl p-5 transition hover:-translate-y-0.5"
+                  className="surface-card group rounded-xl p-5 transition hover:-translate-y-0.5"
                   href={`/education/${guide.slug}`}
                 >
-                  <span className="text-xs font-semibold uppercase tracking-wide text-brand-black-500">{guide.category}</span>
+                  <span className="text-xs font-semibold uppercase tracking-wide text-brand">{guide.category}</span>
                   <span className="mt-2 block font-semibold leading-6 text-black group-hover:underline">{guide.title}</span>
                 </Link>
               ))}
@@ -318,14 +318,14 @@ export default function HomePage() {
           </MotionReveal>
         </Section>
 
-        <Section className="bg-white">
+        <Section className="bg-paper">
           <MotionReveal>
             <PremiumSectionHeader eyebrow="FAQ" title="Common first questions" />
             <div className="mt-8 grid gap-4 md:grid-cols-2">
               {HOME_FAQS.map((faq) => (
-                <div key={faq.question} className="premium-card rounded-xl p-5">
+                <div key={faq.question} className="surface-card rounded-xl p-5">
                   <h3 className="font-semibold text-black">{faq.question}</h3>
-                  <p className="mt-3 text-sm leading-6 text-[#737373]">{faq.answer}</p>
+                  <p className="mt-3 text-sm leading-6 text-ink-muted">{faq.answer}</p>
                 </div>
               ))}
             </div>
@@ -334,26 +334,26 @@ export default function HomePage() {
 
         <Section className="light-section">
           <MotionReveal className="mx-auto max-w-3xl text-center">
-            <p className="text-brand-black-500 text-xs font-semibold uppercase tracking-[0.22em]">Start with clarity</p>
-            <h2 className="font-premium mt-4 text-4xl font-semibold leading-tight text-[#050505]">
+            <p className="text-brand text-xs font-semibold uppercase tracking-[0.22em]">Start with clarity</p>
+            <h2 className="font-premium mt-4 text-4xl font-semibold leading-tight text-ink">
               Secure your family. Build your legacy.
             </h2>
-            <p className="mt-4 text-sm leading-6 text-neutral-600">
+            <p className="mt-4 text-sm leading-6 text-ink-soft">
               A free, private quote request is the first step toward coverage that fits your life.
             </p>
             <div className="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <Link
-                className="gold-gradient-button inline-flex h-12 items-center justify-center rounded-full px-7 text-sm font-semibold"
+                className="btn-action"
                 href="/quote"
               >
                 Start My Quote
               </Link>
               <a
-                className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-neutral-300 px-7 text-sm font-semibold text-[#050505] hover:border-brand-cream-300"
+                className="btn-quiet"
                 href={SITE.phone.href}
                 data-track="phone_click"
               >
-                <Phone aria-hidden="true" className="h-4 w-4 text-brand-black-500" />
+                <Phone aria-hidden="true" className="h-4 w-4 text-brand" />
                 {SITE.phone.display}
               </a>
             </div>
@@ -377,15 +377,15 @@ function DarkValue({
 }) {
   return (
     <Link
-      className="premium-card group block rounded-2xl p-6 transition duration-300 hover:-translate-y-1 hover:border-brand-black-500"
+      className="surface-card group block rounded-card p-6 transition duration-300 hover:-translate-y-1 hover:border-ink"
       href={href}
     >
-      <div className="gold-gradient-subtle flex h-11 w-11 items-center justify-center rounded-full text-black">
+      <div className="bg-brand-soft flex h-11 w-11 items-center justify-center rounded-full text-brand">
         {icon}
       </div>
       <h3 className="font-premium mt-5 text-2xl font-semibold">{title}</h3>
-      <p className="mt-3 text-sm leading-6 text-neutral-700">{copy}</p>
-      <p className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-brand-black-500">
+      <p className="mt-3 text-sm leading-6 text-ink-soft">{copy}</p>
+      <p className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-brand">
         Learn more <ArrowRight aria-hidden="true" className="h-4 w-4 transition group-hover:translate-x-0.5" />
       </p>
     </Link>

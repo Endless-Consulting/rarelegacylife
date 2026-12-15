@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 export function GoldText({ children, className = "" }: { children: React.ReactNode; className?: string }) {
-  return <span className={`text-brand-black-500 ${className}`}>{children}</span>;
+  return <span className={`text-brand ${className}`}>{children}</span>;
 }
 
 export function GoldDivider({ className = "" }: { className?: string }) {
@@ -15,7 +15,7 @@ export function PremiumCard({
   children: React.ReactNode;
   className?: string;
 }) {
-  return <div className={`premium-card rounded-2xl ${className}`}>{children}</div>;
+  return <div className={`surface-card rounded-card ${className}`}>{children}</div>;
 }
 
 export function PremiumBadge({
@@ -29,10 +29,10 @@ export function PremiumBadge({
 }) {
   const toneClass =
     tone === "gold"
-      ? "gold-gradient-subtle text-black"
+      ? "bg-brand-soft text-brand"
       : tone === "dark"
-        ? "border border-neutral-200 bg-neutral-50 text-neutral-700"
-        : "border border-neutral-200 bg-white text-[#050505]";
+        ? "border border-line bg-canvas text-ink-soft"
+        : "border border-line bg-paper text-ink";
 
   return (
     <span className={`inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold ${toneClass} ${className}`}>
@@ -51,7 +51,7 @@ export function GoldButton({
   className?: string;
 }) {
   return (
-    <Link className={`gold-gradient-button inline-flex h-12 items-center justify-center rounded-full px-6 text-sm font-semibold ${className}`} href={href}>
+    <Link className={`btn-action ${className}`} href={href}>
       {children}
     </Link>
   );
@@ -72,14 +72,14 @@ export function PremiumSectionHeader({
 }) {
   return (
     <div className={align === "center" ? "mx-auto max-w-3xl text-center" : "max-w-3xl"}>
-      <p className={`${dark ? "text-brand-black-500" : "text-brand-black-500"} text-xs font-semibold uppercase tracking-[0.22em]`}>
+      <p className={`${dark ?"text-brand" : "text-brand"} text-xs font-semibold uppercase tracking-[0.22em]`}>
         {eyebrow}
       </p>
-      <h2 className={`font-premium mt-4 text-4xl font-semibold leading-tight sm:text-5xl ${dark ? "text-[#050505]" : "text-[#050505]"}`}>
+      <h2 className={`font-premium mt-4 text-4xl font-semibold leading-tight sm:text-5xl ${dark ?"text-ink" : "text-ink"}`}>
         {title}
       </h2>
       {copy ? (
-        <p className={`mt-5 text-base leading-8 ${dark ? "text-neutral-600" : "text-neutral-600"}`}>{copy}</p>
+        <p className={`mt-5 text-base leading-8 ${dark ?"text-ink-soft" : "text-ink-soft"}`}>{copy}</p>
       ) : null}
     </div>
   );
@@ -95,11 +95,11 @@ export function CoverageCard({
   meta: string;
 }) {
   return (
-    <PremiumCard className="group overflow-hidden p-6 transition duration-300 hover:-translate-y-1 hover:border-brand-cream-600">
+    <PremiumCard className="group overflow-hidden p-6 transition duration-300 hover:-translate-y-1 hover:border-line-strong">
       <GoldDivider className="-mx-6 -mt-6 mb-6" />
-      <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand-black-500">{meta}</p>
-      <h3 className="font-premium mt-3 text-2xl font-semibold text-[#050505]">{title}</h3>
-      <p className="mt-4 text-sm leading-6 text-neutral-600">{copy}</p>
+      <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand">{meta}</p>
+      <h3 className="font-premium mt-3 text-2xl font-semibold text-ink">{title}</h3>
+      <p className="mt-4 text-sm leading-6 text-ink-soft">{copy}</p>
     </PremiumCard>
   );
 }
@@ -114,13 +114,13 @@ export function StepCard({
   copy: string;
 }) {
   return (
-    <div className="premium-card flex gap-4 rounded-2xl p-5 transition duration-300 hover:-translate-y-1 hover:border-brand-cream-600">
-      <span className="gold-gradient-subtle flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-sm font-bold text-black">
+    <div className="surface-card flex gap-4 rounded-card p-5 transition duration-300 hover:-translate-y-1 hover:border-line-strong">
+      <span className="bg-brand-soft flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-sm font-bold text-brand">
         {step}
       </span>
       <span>
-        <span className="block font-semibold text-[#050505]">{title}</span>
-        <span className="mt-2 block text-sm leading-6 text-neutral-600">{copy}</span>
+        <span className="block font-semibold text-ink">{title}</span>
+        <span className="mt-2 block text-sm leading-6 text-ink-soft">{copy}</span>
       </span>
     </div>
   );

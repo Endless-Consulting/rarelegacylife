@@ -87,7 +87,7 @@ export function QuoteForm({ tracking }: { tracking: TrackingDefaults }) {
     <form
       ref={formRef}
       onSubmit={keepValuesOnSubmit(action, () => trackEvent("quote_submit", { step: steps.length }))}
-      className="premium-card grid scroll-mt-24 gap-6 rounded-2xl p-5 text-[#050505] md:p-8"
+      className="surface-card grid scroll-mt-24 gap-6 rounded-card p-5 text-ink md:p-8"
     >
       <input ref={submissionIdRef} name="submission_id" type="hidden" defaultValue="" />
       <input ref={landingPageRef} name="landing_page" type="hidden" defaultValue="" />
@@ -110,43 +110,43 @@ export function QuoteForm({ tracking }: { tracking: TrackingDefaults }) {
 
       <div ref={topRef} className="scroll-mt-28">
         <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-[0.18em]">
-          <span className="text-brand-black-500">
+          <span className="text-brand">
             Step {step + 1} of {steps.length}
           </span>
-          <span className="flex items-center gap-1 text-neutral-500">
+          <span className="flex items-center gap-1 text-ink-muted">
             <Lock aria-hidden="true" className="h-3.5 w-3.5" /> Private &amp; secure
           </span>
         </div>
-        <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-neutral-200">
+        <div className="progress-track mt-3">
           <motion.div
-            className="gold-gradient-subtle h-full rounded-full"
+            className="progress-fill"
             animate={{ width: `${progress}%` }}
             transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
           />
         </div>
-        <h2 className="font-premium mt-5 text-2xl font-semibold text-[#050505] sm:text-3xl">{steps[step].title}</h2>
-        <p className="mt-1 text-sm leading-6 text-neutral-600">{steps[step].copy}</p>
+        <h2 className="font-premium mt-5 text-2xl font-semibold text-ink sm:text-3xl">{steps[step].title}</h2>
+        <p className="mt-1 text-sm leading-6 text-ink-soft">{steps[step].copy}</p>
       </div>
 
       <div data-step="0" className={step === 0 ? "grid gap-5" : "hidden"}>
         <fieldset>
-          <legend className="text-sm font-medium text-neutral-700">Main reason for coverage</legend>
+          <legend className="text-sm font-medium text-ink-soft">Main reason for coverage</legend>
           <div className="mt-2 grid gap-2 sm:grid-cols-2">
             {COVERAGE_PURPOSES.map((purpose, index) => (
               <label
                 key={purpose}
-                className="flex cursor-pointer gap-3 rounded-xl border border-neutral-300 bg-white p-3 transition has-[:checked]:border-brand-black-500 has-[:checked]:bg-brand-cream-100"
+                className="choice gap-3 p-3"
               >
                 <input
-                  className="mt-1 h-4 w-4 accent-brand-black-500"
+                  className="check mt-1"
                   name="coverage_purpose"
                   required={index === 0}
                   type="radio"
                   value={purpose}
                 />
                 <span>
-                  <span className="block text-sm font-semibold text-[#050505]">{COVERAGE_LABELS[purpose]}</span>
-                  <span className="block text-xs leading-5 text-neutral-500">{purposeHints[purpose]}</span>
+                  <span className="block text-sm font-semibold text-ink">{COVERAGE_LABELS[purpose]}</span>
+                  <span className="block text-xs leading-5 text-ink-muted">{purposeHints[purpose]}</span>
                 </span>
               </label>
             ))}
@@ -192,7 +192,7 @@ export function QuoteForm({ tracking }: { tracking: TrackingDefaults }) {
           required
         />
         <fieldset>
-          <legend className="text-sm font-medium text-neutral-700">Used tobacco or nicotine in the last 12 months?</legend>
+          <legend className="text-sm font-medium text-ink-soft">Used tobacco or nicotine in the last 12 months?</legend>
           <div className="mt-2 grid grid-cols-2 gap-2">
             {[
               ["no", "No"],
@@ -200,9 +200,9 @@ export function QuoteForm({ tracking }: { tracking: TrackingDefaults }) {
             ].map(([value, label], index) => (
               <label
                 key={value}
-                className="flex h-11 cursor-pointer items-center justify-center gap-2 rounded-xl border border-neutral-300 bg-white text-sm font-semibold transition has-[:checked]:border-brand-black-500 has-[:checked]:bg-brand-cream-100"
+                className="choice h-11 justify-center gap-2"
               >
-                <input className="h-4 w-4 accent-brand-black-500" name="tobacco_use" required={index === 0} type="radio" value={value} />
+                <input className="check" name="tobacco_use" required={index === 0} type="radio" value={value} />
                 {label}
               </label>
             ))}
@@ -216,9 +216,9 @@ export function QuoteForm({ tracking }: { tracking: TrackingDefaults }) {
           required
         />
         <details className="md:col-span-2">
-          <summary className="cursor-pointer text-sm font-semibold text-brand-black-500">Add health details (optional)</summary>
+          <summary className="cursor-pointer text-sm font-semibold text-brand">Add health details (optional)</summary>
           <textarea
-            className="mt-2 min-h-24 w-full rounded-xl border border-neutral-300 bg-white px-3 py-3 text-sm text-[#050505] outline-none placeholder:text-neutral-400 focus:border-brand-black-500"
+            className="field mt-2 min-h-24 py-3"
             name="medical_conditions"
             placeholder="Major conditions only. Do not include more detail than needed."
           />
@@ -252,7 +252,7 @@ export function QuoteForm({ tracking }: { tracking: TrackingDefaults }) {
             required
           />
         </div>
-        <div className="space-y-3 rounded-xl border border-neutral-200 bg-[#F7F5EF] p-4">
+        <div className="space-y-3 rounded-xl border border-line bg-canvas p-4">
           <CheckboxField
             name="consent_tcpa"
             label="I agree that Rare Legacy Life and its advisors may contact me about life insurance options using the information I provided."
@@ -277,7 +277,7 @@ export function QuoteForm({ tracking }: { tracking: TrackingDefaults }) {
       </div>
 
       {state.message ? (
-        <p role="alert" className="rounded-md bg-red-50 px-3 py-2 text-sm text-red-700">
+        <p role="alert" className="rounded-control bg-danger-soft px-3 py-2 text-sm text-danger">
           {state.message}
         </p>
       ) : null}
@@ -285,7 +285,7 @@ export function QuoteForm({ tracking }: { tracking: TrackingDefaults }) {
       <div className="flex flex-col-reverse gap-3 sm:flex-row sm:justify-between">
         {step > 0 ? (
           <button
-            className="h-12 rounded-full border border-neutral-300 bg-white px-5 text-sm font-semibold text-[#050505] transition hover:border-brand-cream-600"
+            className="btn-quiet"
             type="button"
             onClick={() => goTo(Math.max(step - 1, 0))}
           >
@@ -295,16 +295,16 @@ export function QuoteForm({ tracking }: { tracking: TrackingDefaults }) {
           <span />
         )}
         {step < steps.length - 1 ? (
-          <button className="gold-gradient-button h-12 rounded-full px-7 text-sm font-bold" type="button" onClick={goNext}>
+          <button className="btn-action" type="button" onClick={goNext}>
             Continue
           </button>
         ) : (
           <div className="sm:min-w-64">
-            <SubmitButton>Get My Free Quote</SubmitButton>
+            <SubmitButton tone="action">Get My Free Quote</SubmitButton>
           </div>
         )}
       </div>
-      <p className="text-xs leading-5 text-neutral-500">
+      <p className="text-xs leading-5 text-ink-muted">
         Requesting a quote is free and doesn&apos;t commit you to buy. Your consent choices are recorded
         for compliance, and medical details are never included in email notifications.
       </p>
@@ -321,14 +321,14 @@ function TextField({
 }: React.InputHTMLAttributes<HTMLInputElement> & { label: string; name: string; microcopy?: string }) {
   return (
     <label>
-      <span className="text-sm font-medium text-neutral-700">{label}</span>
+      <span className="text-sm font-medium text-ink-soft">{label}</span>
       <input
-        className="mt-2 h-12 w-full rounded-xl border border-neutral-300 bg-white px-3 text-base text-[#050505] outline-none placeholder:text-neutral-400 focus:border-brand-black-500 sm:text-sm"
+        className="field mt-2"
         name={name}
         type={type}
         {...props}
       />
-      {microcopy ? <span className="mt-1 block text-xs leading-5 text-neutral-500">{microcopy}</span> : null}
+      {microcopy ? <span className="mt-1 block text-xs leading-5 text-ink-muted">{microcopy}</span> : null}
     </label>
   );
 }
@@ -354,9 +354,9 @@ function SelectField({
 }) {
   return (
     <label>
-      <span className="text-sm font-medium text-neutral-700">{label}</span>
+      <span className="text-sm font-medium text-ink-soft">{label}</span>
       <select
-        className="mt-2 h-12 w-full rounded-xl border border-neutral-300 bg-white px-3 text-base text-[#050505] outline-none focus:border-brand-black-500 sm:text-sm"
+        className="field mt-2"
         name={name}
         required={required}
         defaultValue={defaultValue ?? ""}
@@ -369,7 +369,7 @@ function SelectField({
           </option>
         ))}
       </select>
-      {microcopy ? <span className="mt-1 block text-xs leading-5 text-neutral-500">{microcopy}</span> : null}
+      {microcopy ? <span className="mt-1 block text-xs leading-5 text-ink-muted">{microcopy}</span> : null}
     </label>
   );
 }
@@ -384,8 +384,8 @@ function CheckboxField({
   required?: boolean;
 }) {
   return (
-    <label className="flex gap-3 text-sm leading-6 text-neutral-700">
-      <input className="mt-1 h-4 w-4 shrink-0 accent-brand-black-500" name={name} type="checkbox" required={required} />
+    <label className="flex gap-3 text-sm leading-6 text-ink-soft">
+      <input className="check mt-1 shrink-0" name={name} type="checkbox" required={required} />
       <span>{label}</span>
     </label>
   );

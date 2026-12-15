@@ -12,7 +12,7 @@ export function ContactForm() {
   const [startedAt] = useState(() => Date.now());
 
   return (
-    <form onSubmit={keepValuesOnSubmit(action)} className="premium-card relative grid gap-4 rounded-2xl p-5 md:p-8">
+    <form onSubmit={keepValuesOnSubmit(action)} className="surface-card relative grid gap-4 rounded-card p-5 md:p-8">
       <input name="started_at" type="hidden" value={startedAt} />
       {/* Honeypot: invisible to people, bots fill it in and get silently dropped. */}
       <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
@@ -25,9 +25,9 @@ export function ContactForm() {
       <TextField label="Email" name="email" type="email" required />
       <TextField label="Phone" name="phone" type="tel" />
       <label>
-        <span className="text-sm font-medium text-neutral-700">Inquiry type</span>
+        <span className="text-sm font-medium text-ink-soft">Inquiry type</span>
         <select
-          className="mt-2 h-11 w-full rounded-xl border border-neutral-300 bg-white px-3 text-sm outline-none focus:border-brand-black-500"
+          className="field mt-2"
           name="inquiry_type"
           required
         >
@@ -40,23 +40,22 @@ export function ContactForm() {
         </select>
       </label>
       <label>
-        <span className="text-sm font-medium text-neutral-700">Message</span>
+        <span className="text-sm font-medium text-ink-soft">Message</span>
         <textarea
-          className="mt-2 min-h-32 w-full rounded-xl border border-neutral-300 px-3 py-3 text-sm outline-none focus:border-brand-black-500"
+          className="field mt-2 min-h-32 py-3"
           name="message"
           required
         />
       </label>
       {state.message ? (
         <p
-          className={`rounded-md px-3 py-2 text-sm ${
-            state.ok ? "bg-emerald-50 text-emerald-700" : "bg-red-50 text-red-700"
+          className={`rounded-md px-3 py-2 text-sm ${ state.ok ?"bg-emerald-50 text-emerald-700" : "bg-red-50 text-red-700"
           }`}
         >
           {state.message}
         </p>
       ) : null}
-      <SubmitButton>Send message</SubmitButton>
+      <SubmitButton tone="action">Send message</SubmitButton>
     </form>
   );
 }
@@ -69,9 +68,9 @@ function TextField({
 }: React.InputHTMLAttributes<HTMLInputElement> & { label: string; name: string }) {
   return (
     <label>
-      <span className="text-sm font-medium text-neutral-700">{label}</span>
+      <span className="text-sm font-medium text-ink-soft">{label}</span>
       <input
-        className="mt-2 h-11 w-full rounded-xl border border-neutral-300 px-3 text-sm outline-none focus:border-brand-black-500"
+        className="field mt-2"
         name={name}
         type={type}
         {...props}

@@ -18,20 +18,20 @@ export default function CoursesPage() {
     <PublicShell>
       <Section>
         <Eyebrow>Free courses</Eyebrow>
-        <h1 className="font-premium mt-3 text-4xl font-semibold text-[#050505] sm:text-5xl">Learn before you decide.</h1>
-        <p className="mt-4 max-w-2xl text-lg leading-8 text-neutral-700">
+        <h1 className="font-premium mt-3 text-4xl font-semibold text-ink sm:text-5xl">Learn before you decide.</h1>
+        <p className="mt-4 max-w-2xl text-lg leading-8 text-ink-soft">
           Short, narrated lessons in plain English. No sales pitch, no jargon you have to look up.
         </p>
         <Link
           href={COURSE_PATH}
-          className="mt-10 block max-w-2xl rounded-2xl border border-neutral-200 bg-white p-6 shadow-sm transition hover:border-brand-black-500"
+          className="mt-10 block max-w-2xl rounded-card border border-line bg-paper p-6 shadow-sm transition hover:border-ink"
         >
-          <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-brand-black-500">
+          <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-brand">
             <Headphones aria-hidden="true" className="h-4 w-4" /> {ANNUITY_COURSE.lessons.length} lessons · about {minutes} minutes
           </span>
-          <span className="font-premium mt-2 block text-2xl font-semibold text-[#050505]">{ANNUITY_COURSE.title}</span>
-          <span className="mt-2 block text-neutral-700">{ANNUITY_COURSE.description}</span>
-          <span className="mt-4 inline-flex items-center gap-2 font-semibold text-[#050505]">
+          <span className="font-premium mt-2 block text-2xl font-semibold text-ink">{ANNUITY_COURSE.title}</span>
+          <span className="mt-2 block text-ink-soft">{ANNUITY_COURSE.description}</span>
+          <span className="mt-4 inline-flex items-center gap-2 font-semibold text-ink">
             Start the free course <ArrowRight aria-hidden="true" className="h-4 w-4" />
           </span>
         </Link>

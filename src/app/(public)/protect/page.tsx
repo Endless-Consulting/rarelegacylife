@@ -17,7 +17,7 @@ import { ProtectForm, type ProtectTracking } from "@/components/forms/protect-fo
 import { LandingShell } from "@/components/layout/landing-shell";
 import { Eyebrow } from "@/components/ui/section";
 import { pageMetadata } from "@/lib/seo/metadata";
-import { ADVISORS, SITE } from "@/lib/site";
+import { ADVISORS, RETIREMENT_ADVISOR, SITE } from "@/lib/site";
 
 // The Google Ads landing page (Chris, 2026-11-07). Not indexed and not in the sitemap: it exists for paid traffic. No rates are
 // shown ("there's dozens of different products and they all have different rates"). /retirement, printed on a QR code, is
@@ -137,9 +137,11 @@ export default async function ProtectPage({ searchParams }: ProtectPageProps) {
         {/* Hero + form: people ready now never have to scroll. */}
         {/* On a phone the first question must be on the first screen (2026-11-25 audit: it started 203 px below it, and 76% of
             ad visitors left without a tap), so below lg the hero is the label and headline only; the rest follows the quiz. */}
-        <section className="light-hero-bg px-4 pb-14 pt-5 text-ink sm:px-6 sm:pt-14 lg:px-8">
-          <div className="mx-auto grid max-w-7xl gap-4 lg:grid-cols-[0.9fr_1.1fr] lg:gap-12">
-            <div className="flex flex-col justify-center">
+        {/* The copy column sits at the top and stays in view beside the tall form (Chris, 2026-12-15: "blank space on protect": it
+            was centred beside the form, leaving empty space above and below it), with the advisor in it. */}
+        <section className="light-hero-bg px-4 pb-8 pt-5 text-ink sm:px-6 sm:pb-12 sm:pt-12 lg:px-8">
+          <div className="mx-auto grid max-w-7xl gap-4 lg:grid-cols-[0.9fr_1.1fr] lg:items-start lg:gap-12">
+            <div className="flex flex-col lg:sticky lg:top-28 lg:pt-6">
               <Eyebrow>Free retirement savings review</Eyebrow>
               <h1 className="font-premium mt-2 text-3xl font-semibold leading-tight text-ink sm:mt-3 sm:text-5xl">
                 Protect what you&apos;ve built.
@@ -171,6 +173,21 @@ export default async function ProtectPage({ searchParams }: ProtectPageProps) {
                 <ArrowDown aria-hidden="true" className="h-4 w-4 text-brand" />
                 Not ready yet? See how it works
               </a>
+              <div className="mt-8 flex items-center gap-4 rounded-card border border-line bg-paper p-4">
+                {RETIREMENT_ADVISOR.photo ? (
+                  <Image
+                    alt={`${RETIREMENT_ADVISOR.name}, ${RETIREMENT_ADVISOR.title}`}
+                    className="h-16 w-16 shrink-0 rounded-full object-cover"
+                    height={128}
+                    src={RETIREMENT_ADVISOR.photo}
+                    width={128}
+                  />
+                ) : null}
+                <p className="text-base leading-6 text-ink-soft">
+                  <span className="block font-semibold text-ink">{RETIREMENT_ADVISOR.name}</span>
+                  {RETIREMENT_ADVISOR.title} · {RETIREMENT_ADVISOR.license.split(" · ")[0]}
+                </p>
+              </div>
               </div>
             </div>
             <div id={FORM_ID} className="scroll-mt-24">
@@ -191,7 +208,7 @@ export default async function ProtectPage({ searchParams }: ProtectPageProps) {
         </section>
 
         {/* Which one sounds like you? */}
-        <section className="px-4 py-16 sm:px-6 lg:px-8">
+        <section className="px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
           <div className="mx-auto max-w-7xl">
             <Eyebrow tone="light">Which one sounds like you?</Eyebrow>
             <h2 className="font-premium mt-2 text-3xl font-semibold text-ink sm:text-4xl">
@@ -242,7 +259,7 @@ export default async function ProtectPage({ searchParams }: ProtectPageProps) {
         </section>
 
         {/* Plain-English explainer, tradeoffs included */}
-        <section className="px-4 py-16 sm:px-6 lg:px-8">
+        <section className="px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
           <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-2">
             <div>
               <Eyebrow tone="light">In plain English</Eyebrow>
@@ -307,7 +324,7 @@ export default async function ProtectPage({ searchParams }: ProtectPageProps) {
                   {advisor.photo ? (
                     <Image
                       alt={`${advisor.name}, ${advisor.title}`}
-                      className="h-20 w-20 shrink-0 rounded-full object-cover ring-2 ring-brand-cream-600/60 ring-offset-2 ring-offset-white"
+                      className="h-20 w-20 shrink-0 rounded-full object-cover ring-2 ring-line-strong/60 ring-offset-2 ring-offset-white"
                       height={160}
                       src={advisor.photo}
                       width={160}
@@ -328,7 +345,7 @@ export default async function ProtectPage({ searchParams }: ProtectPageProps) {
         </section>
 
         {/* FAQ */}
-        <section className="px-4 py-16 sm:px-6 lg:px-8">
+        <section className="px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
           <div className="mx-auto max-w-3xl">
             <Eyebrow tone="light">Questions</Eyebrow>
             <h2 className="font-premium mt-2 text-3xl font-semibold text-ink sm:text-4xl">Straight answers.</h2>
